@@ -5,7 +5,6 @@
     "Cable Datos_Carga Soporte",
     "Smartwatch Tank M1",
     "Smartwatch Inteligente H59",
-    "Cable Cargas_Datos Display",
     "Mini Teclado Plegable"
   ];
   let modal = null;
@@ -131,8 +130,9 @@
   function renderProductDetail(product){
     const wrap = document.createElement("div");
     wrap.className = "product";
+    if(product.category === "Mochilas" || product.category_id === "mochilas") wrap.classList.add("product-mochilas");
 
-    const imgs0 = (product.images && product.images.length) ? product.images.slice(0, 3) : ["./assets/img/placeholder.jpg"];
+    const imgs0 = (product.images && product.images.length) ? product.images.slice() : ["./assets/img/placeholder.jpg"];
     const imgs = imgs0.slice();
     while(imgs.length < 3) imgs.push(imgs[imgs.length - 1]);
 
@@ -241,6 +241,7 @@
   function renderProduct(product){
     const card = document.createElement("article");
     card.className = "card";
+    if(product.category === "Mochilas" || product.category_id === "mochilas") card.classList.add("card-mochilas");
 
     const name = escapeHtml(product.name || "Producto");
     const catName = product.category || "Producto";

@@ -1863,3 +1863,18 @@ img{max-width:100%; display:block}
     transform: translateY(2px);
   }
 }
+
+/* Mostrar completa la portada del M317c Chirpy Bird en tarjetas y galerias. */
+.card-media img[src$="/portada-rosa-hojas-verdes.png"],
+.product-main img[src$="/portada-rosa-hojas-verdes.png"],
+.thumb img[src$="/portada-rosa-hojas-verdes.png"]{
+  object-fit: contain;
+  background: #f7e1e3;
+}
+
+/* Mochilas y fundas: mostrar toda la foto en tarjetas y galeria principal. */
+.card-mochilas .card-media img,
+.product-mochilas .product-main img{
+  object-fit: contain;
+  background: #eeeeee;
+}

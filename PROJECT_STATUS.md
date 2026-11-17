@@ -1,7 +1,40 @@
 # PROJECT STATUS - Santelmo Computacion
 
-Fecha de actualizacion: 2026-05-30
+Fecha de actualizacion: 2026-11-17
 Estado general: SISTEMA LOCAL OPERATIVO + CHECKOUT CON 3 METODOS DE ENTREGA (preparado para sucursal Correo Argentino sin credenciales reales)
+
+## Retomar el 2026-11-18: catalogo e imagenes locales
+
+- Trabajo guardado en disco. Los cambios siguen locales, pendientes de commit y de subir por el usuario.
+- Catalogo actual: 57 productos. Frente a HEAD hay 10 altas y 6 bajas; los cambios anteriores a esta sesion se conservaron.
+- Ultima alta: Mochila Targus Classic Negra 16", USD 39,40, stock 3; fotos classicA (portada), classicB y classicC.
+- Intellect renombrada a `Mochila Targus Intellect 15-16 "`; fotos DSC_0005, DSC_0009 y DSC_0014.
+- Essential Carga Superior: fotos DSC_0001, DSC_0005 y DSC_0006.
+- Advanced NuevoModelo conserva DSC_0022, DSC_0020 y DSC_0028. No se aplico la seleccion ambigua 1, 5 y 6: el usuario aclaro que se referia a Essential Carga Superior.
+- Ascend tiene `1.jpg` como portada tras la ultima correccion; Geolite Essential tiene `2.JPG` y Geolite Advanced EcoSmart `3.JPG`.
+- Se conservaron los ajustes de fotos completas para mochilas/fundas, galerias de mas de tres fotos, portada rosa del M317c y versiones de CSS/JS.
+
+### Orden de Mochilas (vista de tres columnas)
+
+- Fila 1: Mochila Targus Intellect 15-16 " | Mochila Targus Intellect Essential 15.6 | Mochila Targus Intellect Essential Carga Superior
+- Fila 2: Mochila Targus Intellect Advanced 15.6 | Mochila Targus Intellect Advanced NuevoModelo | Mochila Targus Sport 15.6
+- Fila 3: Mochila Targus Ascend 16" | Mochila Targus Geolite Essential 15-16" | Mochila Targus Geolite Advanced EcoSmart 16"
+- Fila 4: Mochila Targus City 16" Negro | Mochila Targus Classic Negra 16" | Mochila Targus Terra EcoSmart 15-16"
+- Fila 5: Mochila Targus Avila 15-16" | Funda Targus Intellect Pocket Negra 16" | Funda Targus Puffer Negra
+- Fila 6: Funda Targus Puffer Azul
+
+### Proxima sesion
+
+- Continuar cargando los productos que indique el usuario y realizar los ajustes que pida.
+- Revisar visualmente el catalogo y las imagenes antes de subir los cambios.
+- Incluir tanto HTML/CSS/JS y products.json como las nuevas carpetas y fotos de assets/products al subir.
+- No se publico ni se hizo push al cierre de esta sesion. No se cambiaron backend, pagos ni pedidos durante estas tareas.
+- Referencias antiguas a imagenes faltantes detectadas (no se corrigieron en esta tanda):
+- `/assets/products/Soporte TV/3.jpg` (Soporte TV).
+- `/assets/products/Soporte celular Moto-Bici wa1/2.jpg` (Soporte celular Moto-Bici wa1).
+- `/assets/products/Soporte celular Moto-Bici wa1/3.jpg` (Soporte celular Moto-Bici wa1).
+- Respaldo de todos los archivos modificados y nuevos: `C:\STC WEB\_respaldos\STC_cierre_20261117_192447_628588\cambios_locales.zip`. Incluye manifiesto SHA-256 y referencia del commit base.
+- Detalle de cambios de esta sesion: `progreso.md`, secciones 85 a 92. El contenido siguiente conserva el historial previo.
 
 ## Nota de sincronizacion
 

@@ -43,7 +43,7 @@
     {
       "name": "Skullcandy Method Active",
       "stock": 5,
-      "price_usd": 59.00,
+      "price_usd": 59.0,
       "images": [
         "/assets/products/Skullcandy Method Active/1.jpg",
         "/assets/products/Skullcandy Method Active/2.jpg",
@@ -53,34 +53,6 @@
       "category": "Auriculares",
       "id": "skullcandy-method-active",
       "description": "Up to 10 Hours of Battery + Rapid Charge IPX7 Sweat and Waterproof Secure FitFin™ Ear Gels Magnetic Earbuds Encuentra tus audífonos Contenido Audífonos Method® Active Wireless Earbuds Gomitas de Gel (S, M) Cable de Carga"
-    },
-    {
-      "name": "Auriculares Gamer Logitech G332",
-      "stock": 2,
-      "price_usd": 71.83,
-      "images": [
-        "/assets/products/Auriculares Gamer Logitech G332/1.jpg",
-        "/assets/products/Auriculares Gamer Logitech G332/2.jpg",
-        "/assets/products/Auriculares Gamer Logitech G332/3.jpg"
-      ],
-      "folder": "/assets/products/Auriculares Gamer Logitech G332/",
-      "category": "Auriculares",
-      "id": "auriculares-gamer-logitech-g332",
-      "description": "Los audífonos Logitech G332 para juegos producen un gran sonido que permite sumergirse en el juego. Vive la intensidad de una experiencia de j uego completa donde lo oyes todo y te oyen todos. Tus audífonos funcionan con"
-    },
-    {
-      "name": "Auriculares In Ear Basic by Xiaomi",
-      "stock": 1,
-      "price_usd": 14.20,
-      "images": [
-        "/assets/products/Auriculares In Ear Basic by Xiaomi/1.jpg",
-        "/assets/products/Auriculares In Ear Basic by Xiaomi/2.jpg",
-        "/assets/products/Auriculares In Ear Basic by Xiaomi/3.jpg"
-      ],
-      "folder": "/assets/products/Auriculares In Ear Basic by Xiaomi/",
-      "category": "Auriculares",
-      "id": "auriculares-in-ear-basic-by-xiaomi",
-      "description": "By Xiaomi ORIGINAL Microfono"
     },
     {
       "name": "Skullcandy Jib Bluetooth",
@@ -167,20 +139,6 @@
       "description": "Auricular Bluetooth + Traductor de idiomas. Distancia: 10m. Touch. Carga en 1.5hrs. Uso de música hasta 6hrs."
     },
     {
-      "name": "Memoria SANDISK 64GB Clase 10",
-      "stock": 2,
-      "price_usd": 7.90,
-      "images": [
-        "/assets/products/Memoria SANDISK 64GB Clase 10/1.jpg",
-        "/assets/products/Memoria SANDISK 64GB Clase 10/2.jpg",
-        "/assets/products/Memoria SANDISK 64GB Clase 10/3.jpg"
-      ],
-      "folder": "/assets/products/Memoria SANDISK 64GB Clase 10/",
-      "category": "Almacenamiento",
-      "id": "memoria-sandisk-64gb-clase-10",
-      "description": "Sandisk Ultra microSDXC UHS-I con adaptador. Ideal para grabación en Full HD. Velocidad de lectura hasta 100 MB/s."
-    },
-    {
       "name": "Pendrive Lexar S80 64GB",
       "stock": 9,
       "price_usd": 11.64,
@@ -197,7 +155,7 @@
     {
       "name": "Pendrive Lexar S80 128GB",
       "stock": 5,
-      "price_usd": 22.60,
+      "price_usd": 22.6,
       "images": [
         "/assets/products/Pendrive Lexar S80 128GB/1.jpg",
         "/assets/products/Pendrive Lexar S80 128GB/2.jpg",
@@ -223,6 +181,20 @@
       "description": "Pendrive Lexar S60 JUMPDRIVE 64 Gb USB 2.1"
     },
     {
+      "name": "Mochila Targus Intellect 15-16 \"",
+      "stock": 15,
+      "price_usd": 17.16,
+      "images": [
+        "/assets/products/mochila-targus-intellect-15-6-16l/DSC_0005-web-1600.jpg",
+        "/assets/products/mochila-targus-intellect-15-6-16l/DSC_0009-web-1600.jpg",
+        "/assets/products/mochila-targus-intellect-15-6-16l/DSC_0014-web-1600.jpg"
+      ],
+      "folder": "/assets/products/mochila-targus-intellect-15-6-16l/",
+      "category": "Mochilas",
+      "id": "mochila-targus-intellect-15-6-16l",
+      "description": "Mochila Targus Intellect 15-16 \"."
+    },
+    {
       "name": "Mochila Targus Intellect Essential 15.6",
       "stock": 10,
       "price_usd": 15.89,
@@ -237,39 +209,25 @@
       "description": "Mochila con compartimiento especial para notebook hasta 15.6. Diseño compacto y elegante con tres bolsillos principales, incluyendo acceso lateral para la laptop. Liviana y cómoda, con panel trasero de malla respirable y correas contorneadas para mejor distribución del peso."
     },
     {
-      "name": "Mochila Targus Intellect Advanced 15.6",
-      "stock": 10,
-      "price_usd": 20.34,
+      "name": "Mochila Targus Intellect Essential Carga Superior",
+      "stock": 14,
+      "price_usd": 15.57,
       "images": [
-        "/assets/products/Mochila Targus Intellect Advanced 15.6/1.jpg",
-        "/assets/products/Mochila Targus Intellect Advanced 15.6/2.jpg",
-        "/assets/products/Mochila Targus Intellect Advanced 15.6/3.jpg"
+        "/assets/products/mochila-targus-intellect-essential-carga-superior/DSC_0001-web-1600.jpg",
+        "/assets/products/mochila-targus-intellect-essential-carga-superior/DSC_0005-web-1600.jpg",
+        "/assets/products/mochila-targus-intellect-essential-carga-superior/DSC_0006-web-1600.jpg"
       ],
-      "folder": "/assets/products/Mochila Targus Intellect Advanced 15.6/",
+      "folder": "/assets/products/mochila-targus-intellect-essential-carga-superior/",
       "category": "Mochilas",
-      "id": "mochila-targus-intellect-advanced-15-6",
-      "description": "Mochila práctica y elegante para uso diario. Ideal para trabajo, viajes o salidas, combina estilo y funcionalidad. Cuenta con compartimiento acolchado para notebook que brinda protección segura durante el traslado."
-    },
-    {
-      "name": "Mochila Targus Sport 15.6",
-      "stock": 10,
-      "price_usd": 30.77,
-      "images": [
-        "/assets/products/Mochila Targus Sport 15.6/1.jpg",
-        "/assets/products/Mochila Targus Sport 15.6/2.jpg",
-        "/assets/products/Mochila Targus Sport 15.6/3.jpg"
-      ],
-      "folder": "/assets/products/Mochila Targus Sport 15.6/",
-      "category": "Mochilas",
-      "id": "mochila-targus-sport-15-6",
-      "description": "Mochila deportiva 15.6, diseñada para profesionales en movimiento. Liviana, cómoda y moderna, cuenta con bolsillo frontal con cremallera, compartimientos para botellas, manija reforzada, correas contorneadas y detalles reflectantes para mayor visibilidad."
+      "id": "mochila-targus-intellect-essential-carga-superior",
+      "description": "Mochila Targus Intellect Essential Carga Superior."
     },
     {
       "name": "Mouse Logitech M317c Chirpy Bird",
       "stock": 3,
       "price_usd": 24.66,
       "images": [
-        "/assets/products/Mouse Logitech M317c Chirpy Bird/1.jpg",
+        "/assets/products/Mouse Logitech M317c Chirpy Bird/portada-rosa-hojas-verdes.png",
         "/assets/products/Mouse Logitech M317c Chirpy Bird/2.jpg",
         "/assets/products/Mouse Logitech M317c Chirpy Bird/3.jpg"
       ],
@@ -281,7 +239,7 @@
     {
       "name": "Mouse Logitech M240 Bluetooth",
       "stock": 1,
-      "price_usd": 18.20,
+      "price_usd": 18.2,
       "images": [
         "/assets/products/Mouse Logitech M240 Bluetooth/1.jpg",
         "/assets/products/Mouse Logitech M240 Bluetooth/2.jpg",
@@ -349,23 +307,9 @@
       "description": "Es inalámbrico. Orientación de la mano: ambidiestro. Cuenta con 3 botones para un mayor control. Con sensor óptico. Resolución de 1200dpi."
     },
     {
-      "name": "Teclado Gamer Redragon k630 Dragonbron",
-      "stock": 1,
-      "price_usd": 41.60,
-      "images": [
-        "/assets/products/Teclado Gamer Redragon k630 Dragonbron/1.jpg",
-        "/assets/products/Teclado Gamer Redragon k630 Dragonbron/2.jpg",
-        "/assets/products/Teclado Gamer Redragon k630 Dragonbron/3.jpg"
-      ],
-      "folder": "/assets/products/Teclado Gamer Redragon k630 Dragonbron/",
-      "category": "Mouse / Teclados / Gaming",
-      "id": "teclado-gamer-redragon-k630-dragonbron",
-      "description": "Teclado Gamer K630 Dragonborn Marca: Redgradon Teclado Mecanico 60% compacto, robusto y super transportable Teclado Retroiluminacion Cable desmontable"
-    },
-    {
       "name": "Alpinestar Remera - Linea Combo Tee (talle M)",
       "stock": 2,
-      "price_usd": 13.00,
+      "price_usd": 13.0,
       "images": [
         "/assets/products/Alpinestar Remera - Linea Combo Tee (talle M)/1.jpg",
         "/assets/products/Alpinestar Remera - Linea Combo Tee (talle M)/2.jpg",
@@ -379,7 +323,7 @@
     {
       "name": "Gopro Bolsa de soportes diversos",
       "stock": 4,
-      "price_usd": 26.00,
+      "price_usd": 26.0,
       "images": [
         "/assets/products/Gopro Bolsa de soportes diversos/1.jpg",
         "/assets/products/Gopro Bolsa de soportes diversos/2.jpg",
@@ -403,20 +347,6 @@
       "category": "Varios",
       "id": "gopro-carcasa-para-muneca",
       "description": "CARCASA GOPRO DE MUÑECA Ahdwh -301 100% ORIGINAL Lleva la GoPro en la muñeca como si fuera un re loj. Compatibilidad: HERO4 Black, HERO4 Silver, HERO3+ y HERO3. No es posible acceder a la funcionalidad de pantalla táctil"
-    },
-    {
-      "name": "Gopro arnés de pecho",
-      "stock": 2,
-      "price_usd": 48.88,
-      "images": [
-        "/assets/products/Gopro arnés de pecho/1.jpg",
-        "/assets/products/Gopro arnés de pecho/2.jpg",
-        "/assets/products/Gopro arnés de pecho/3.jpg"
-      ],
-      "folder": "/assets/products/Gopro arnés de pecho/",
-      "category": "Varios",
-      "id": "gopro-arnes-de-pecho",
-      "description": "Usos recomendado s Skate, Surf, Moto, Auto, Motocross, Snowboard, Esqui, Kart, Fútbo l"
     },
     {
       "name": "Gopro soportes removibles",
@@ -463,7 +393,7 @@
     {
       "name": "Aspiradora Solpadora Aire Portatil Hogar Auto",
       "stock": 1,
-      "price_usd": 55.50,
+      "price_usd": 55.5,
       "images": [
         "/assets/products/Aspiradora Solpadora Aire Portatil Hogar Auto/1.jpg",
         "/assets/products/Aspiradora Solpadora Aire Portatil Hogar Auto/2.jpg",
@@ -491,7 +421,7 @@
     {
       "name": "Cable de Datos-Carga USB-A to Type-C Oculus",
       "stock": 1,
-      "price_usd": 6.50,
+      "price_usd": 6.5,
       "images": [
         "/assets/products/Cable de Datos-Carga USB-A to Type-C Oculus/1.jpg",
         "/assets/products/Cable de Datos-Carga USB-A to Type-C Oculus/2.jpg",
@@ -505,7 +435,7 @@
     {
       "name": "Cable HDMI 1.8 metros OB80",
       "stock": 1,
-      "price_usd": 11.80,
+      "price_usd": 11.8,
       "images": [
         "/assets/products/Cable HDMI 1.8 metros OB80/1.jpg",
         "/assets/products/Cable HDMI 1.8 metros OB80/2.jpg",
@@ -547,7 +477,7 @@
     {
       "name": "Cable HDMI 1.8 metros OB360",
       "stock": 1,
-      "price_usd": 15.60,
+      "price_usd": 15.6,
       "images": [
         "/assets/products/Cable HDMI 1.8 metros OB360/1.jpg",
         "/assets/products/Cable HDMI 1.8 metros OB360/2.jpg",
@@ -587,23 +517,9 @@
       "description": "Cable para carga y datos 480 MBPS sporte para carga rapida 1.0m "
     },
     {
-      "name": "Cable Cargas_Datos Display",
-      "stock": 1,
-      "price_usd": 7.15,
-      "images": [
-        "/assets/products/Cable Cargas_Datos Display/1.jpg",
-        "/assets/products/Cable Cargas_Datos Display/2.JPG",
-        "/assets/products/Cable Cargas_Datos Display/3.JPG"
-      ],
-      "folder": "/assets/products/Cable Cargas_Datos Display/",
-      "category": "Cables",
-      "id": "cable-cargas-datos-display",
-      "description": "Cable de Carga Rapida, Tipo C a Tipo C, 240 W, Cable de Carga de Alta Potencia con Pantalla de Potencia, Conector USB 2.0, Type C"
-    },
-    {
       "name": "Cable Datos_Carga Soporte",
       "stock": 1,
-      "price_usd": 10.40,
+      "price_usd": 10.4,
       "images": [
         "/assets/products/Cable Datos_Carga Soporte/1.JPG",
         "/assets/products/Cable Datos_Carga Soporte/2.JPG",
@@ -617,7 +533,7 @@
     {
       "name": "Cable Carga con Luz",
       "stock": 1,
-      "price_usd": 1.30,
+      "price_usd": 1.3,
       "images": [
         "/assets/products/Cable Carga con Luz/1.JPG",
         "/assets/products/Cable Carga con Luz/2.jpg",
@@ -659,7 +575,7 @@
     {
       "name": "Smartwatch Inteligente H59",
       "stock": 1,
-      "price_usd": 38.00,
+      "price_usd": 38.0,
       "images": [
         "/assets/products/Smartwatch Inteligente H59/1.JPG",
         "/assets/products/Smartwatch Inteligente H59/2.jpg",
@@ -673,7 +589,7 @@
     {
       "name": "Smartwatch Tank M1",
       "stock": 1,
-      "price_usd": 58.50,
+      "price_usd": 58.5,
       "images": [
         "/assets/products/Smartwatch Tank M1/1.JPG",
         "/assets/products/Smartwatch Tank M1/2.JPG",
@@ -683,6 +599,48 @@
       "category": "Varios",
       "id": "smartwatch-tank-m1",
       "description": "Reloj inteligente TANK M1 con cronografo, despertador, reserva de energia, control remoto, rastreador de sueno, actividad fisica, pasometro, recordatorio de llamadas y mensajes, rastreador de frecuencia cardiaca y resistencia 3ATM."
+    },
+    {
+      "name": "Mochila Targus Intellect Advanced 15.6",
+      "stock": 10,
+      "price_usd": 20.34,
+      "images": [
+        "/assets/products/Mochila Targus Intellect Advanced 15.6/1.jpg",
+        "/assets/products/Mochila Targus Intellect Advanced 15.6/2.jpg",
+        "/assets/products/Mochila Targus Intellect Advanced 15.6/3.jpg"
+      ],
+      "folder": "/assets/products/Mochila Targus Intellect Advanced 15.6/",
+      "category": "Mochilas",
+      "id": "mochila-targus-intellect-advanced-15-6",
+      "description": "Mochila práctica y elegante para uso diario. Ideal para trabajo, viajes o salidas, combina estilo y funcionalidad. Cuenta con compartimiento acolchado para notebook que brinda protección segura durante el traslado."
+    },
+    {
+      "name": "Mochila Targus Intellect Advanced NuevoModelo",
+      "stock": 5,
+      "price_usd": 20.59,
+      "images": [
+        "/assets/products/mochila-targus-intellect-advanced-nuevomodelo/DSC_0022-web-1600.jpg",
+        "/assets/products/mochila-targus-intellect-advanced-nuevomodelo/DSC_0020-web-1600.jpg",
+        "/assets/products/mochila-targus-intellect-advanced-nuevomodelo/DSC_0028-web-1600.jpg"
+      ],
+      "folder": "/assets/products/mochila-targus-intellect-advanced-nuevomodelo/",
+      "category": "Mochilas",
+      "id": "mochila-targus-intellect-advanced-nuevomodelo",
+      "description": "Mochila Targus Intellect Advanced NuevoModelo."
+    },
+    {
+      "name": "Mochila Targus Sport 15.6",
+      "stock": 10,
+      "price_usd": 30.77,
+      "images": [
+        "/assets/products/Mochila Targus Sport 15.6/1.jpg",
+        "/assets/products/Mochila Targus Sport 15.6/2.jpg",
+        "/assets/products/Mochila Targus Sport 15.6/3.jpg"
+      ],
+      "folder": "/assets/products/Mochila Targus Sport 15.6/",
+      "category": "Mochilas",
+      "id": "mochila-targus-sport-15-6",
+      "description": "Mochila deportiva 15.6, diseñada para profesionales en movimiento. Liviana, cómoda y moderna, cuenta con bolsillo frontal con cremallera, compartimientos para botellas, manija reforzada, correas contorneadas y detalles reflectantes para mayor visibilidad."
     },
     {
       "name": "Mochila Targus Ascend 16\"",
@@ -699,32 +657,46 @@
       "description": "Compartimento principal amplio con soporte suspendido para notebook, compatible con notebooks de 15 a 16 pulgadas. Bolsillo frontal oculto de acceso r?pido. Bolsillo de seguridad oculto en la parte baja del panel trasero. Bolsillo especial para Notebook. Dos bolsillos laterales para botellas de agua. Correas de hombro contorneadas y ajustables, y manija superior reforzada."
     },
     {
-      "name": "Mochila Targus Avila 15-16\"",
+      "name": "Mochila Targus Geolite Essential 15-16\"",
       "stock": 1,
-      "price_usd": 58,
+      "price_usd": 17,
       "images": [
-        "/assets/products/Mochila Targus Avila/1.jpg",
-        "/assets/products/Mochila Targus Avila/2.jpg",
-        "/assets/products/Mochila Targus Avila/3.jpg"
+        "/assets/products/Mochila Targus Geolite Essential/2.JPG",
+        "/assets/products/Mochila Targus Geolite Essential/1.jpg",
+        "/assets/products/Mochila Targus Geolite Essential/3.jpg"
       ],
-      "folder": "/assets/products/Mochila Targus Avila/",
+      "folder": "/assets/products/Mochila Targus Geolite Essential/",
       "category": "Mochilas",
-      "id": "mochila-targus-avila-15-16",
-      "description": "La mochila ?vila de 15-16\" es perfecta para llevar a diario y atraer todas las miradas. Cremallera para el port?til que mantiene tu tecnolog?a segura, adem?s de un compartimento principal secundario con multitud de bolsillos para una organizaci?n sin esfuerzo. Un bolsillo oculto en la parte posterior a?ade una capa de seguridad para tus objetos de valor, mientras que las correas acolchadas ajustables para los hombros te ofrecen comodidad incluso en los d?as m?s largos. Herrajes met?licos de primera calidad con detalles de piel vegana. Fabricado con 14 botellas de agua recicladas y otros materiales reciclados."
+      "id": "mochila-targus-geolite-essential-15-16",
+      "description": "La mochila GeoLite EcoSmart Essentials de 15-16\" ofrece una protecci?n pr?ctica en un dise?o estilizado. El panel trasero acolchado y las correas ajustables para los hombros a?aden comodidad personal. Bolsillo frontal con cremallera ofrece un f?cil acceso a los accesorios. Con su exterior resistente al agua y su interior respetuoso con el medio ambiente, esta mochila ofrece estilo, funcionalidad y sostenibilidad, manteni?ndote a ti y a tu equipo preparados para el largo plazo."
     },
     {
       "name": "Mochila Targus Geolite Advanced EcoSmart 16\"",
       "stock": 1,
       "price_usd": 31,
       "images": [
-        "/assets/products/Mochila Targus Geolite Advanced EcoSmart/1.jpg",
         "/assets/products/Mochila Targus Geolite Advanced EcoSmart/3.JPG",
+        "/assets/products/Mochila Targus Geolite Advanced EcoSmart/1.jpg",
         "/assets/products/Mochila Targus Geolite Advanced EcoSmart/2.jpg"
       ],
       "folder": "/assets/products/Mochila Targus Geolite Advanced EcoSmart/",
       "category": "Mochilas",
       "id": "mochila-targus-geolite-advanced-ecosmart-16",
       "description": "EcoSmart. Compartimento espec?fico para port?til con soporte multiajuste para port?tiles de 14-16\". Gran compartimento principal secundario. Amplia organizaci?n con dos bolsillos delanteros de acceso r?pido con cremallera y un bolsillo interior de malla. Dos pr?cticos bolsillos para botellas de agua."
+    },
+    {
+      "name": "Teclado Inalambrico Targus Plegable Negro",
+      "stock": 1,
+      "price_usd": 23,
+      "images": [
+        "/assets/products/Teclado Bluetooth/1.jpg",
+        "/assets/products/Teclado Bluetooth/2.jpg",
+        "/assets/products/Teclado Bluetooth/3.jpg"
+      ],
+      "folder": "/assets/products/Teclado Bluetooth/",
+      "category": "Mouse / Teclados / Gaming",
+      "id": "teclado-plegable-ergo",
+      "description": "Despliega este teclado ligero de bolsillo, alimentado por una batería recargable con autonomía de 36 horas, y estarás listo para todo durante muchas horas seguidas. Dotado de un diseño ergonómico dividido que permite una posición natural de las muñecas, evitando así tener que forzar las manos y las muñecas a enderezarse. Gracias a la fiable conexión Bluetooth 5.1, empareja y guarda tu smartphone iOS, Android o Windows, tablet o portátil."
     },
     {
       "name": "Mochila Targus City 16\" Negro",
@@ -741,18 +713,60 @@
       "description": "La Targus City es una mochila negra de 22 litros dise?ada para transportar ordenadores port?tiles. Llevar accesorios tecnol?gicos de forma segura y organizada. Con un dise?o moderno y profesional, es ideal para estudiantes, profesionales y viajeros que necesitan un accesorio funcional y duradero en su rutina diaria."
     },
     {
-      "name": "Mochila Targus Geolite Essential 15-16\"",
-      "stock": 1,
-      "price_usd": 17,
+      "name": "Mochila Targus Classic Negra 16\"",
+      "stock": 3,
+      "price_usd": 39.40,
       "images": [
-        "/assets/products/Mochila Targus Geolite Essential/1.jpg",
-        "/assets/products/Mochila Targus Geolite Essential/2.JPG",
-        "/assets/products/Mochila Targus Geolite Essential/3.jpg"
+        "/assets/products/mochila-targus-classic-negra-16/classicA.jpg",
+        "/assets/products/mochila-targus-classic-negra-16/classicB.jpg",
+        "/assets/products/mochila-targus-classic-negra-16/classicC.jpg"
       ],
-      "folder": "/assets/products/Mochila Targus Geolite Essential/",
+      "folder": "/assets/products/mochila-targus-classic-negra-16/",
       "category": "Mochilas",
-      "id": "mochila-targus-geolite-essential-15-16",
-      "description": "La mochila GeoLite EcoSmart Essentials de 15-16\" ofrece una protecci?n pr?ctica en un dise?o estilizado. El panel trasero acolchado y las correas ajustables para los hombros a?aden comodidad personal. Bolsillo frontal con cremallera ofrece un f?cil acceso a los accesorios. Con su exterior resistente al agua y su interior respetuoso con el medio ambiente, esta mochila ofrece estilo, funcionalidad y sostenibilidad, manteni?ndote a ti y a tu equipo preparados para el largo plazo."
+      "id": "mochila-targus-classic-negra-16",
+      "description": "Mochila Targus Classic Negra 16\"."
+    },
+    {
+      "name": "Mouse Logitech M170 Negro",
+      "stock": 4,
+      "price_usd": 9.0,
+      "images": [
+        "/assets/products/mouse-logitech-m170-negro/1.jpg",
+        "/assets/products/mouse-logitech-m170-negro/2.jpg",
+        "/assets/products/mouse-logitech-m170-negro/3.jpg"
+      ],
+      "folder": "/assets/products/mouse-logitech-m170-negro/",
+      "category": "Mouse / Teclados / Gaming",
+      "id": "mouse-logitech-m170-negro",
+      "description": "Mouse Logitech M170 Negro."
+    },
+    {
+      "name": "Teclado Logitech K250 Inalambrico Negro",
+      "stock": 2,
+      "price_usd": 19.37,
+      "images": [
+        "/assets/products/teclado-logitech-k250-inalambrico-negro/DSC_0002.JPG",
+        "/assets/products/teclado-logitech-k250-inalambrico-negro/DSC_0005.JPG",
+        "/assets/products/teclado-logitech-k250-inalambrico-negro/DSC_0008.JPG"
+      ],
+      "folder": "/assets/products/teclado-logitech-k250-inalambrico-negro/",
+      "category": "Mouse / Teclados / Gaming",
+      "id": "teclado-logitech-k250-inalambrico-negro",
+      "description": "Teclado Logitech K250 Inalambrico Negro."
+    },
+    {
+      "name": "Teclado Logitech K270 Español Negro",
+      "stock": 2,
+      "price_usd": 20.24,
+      "images": [
+        "/assets/products/teclado-logitech-k270-espanol-negro/1.jpg",
+        "/assets/products/teclado-logitech-k270-espanol-negro/2.jpg",
+        "/assets/products/teclado-logitech-k270-espanol-negro/3.jpg"
+      ],
+      "folder": "/assets/products/teclado-logitech-k270-espanol-negro/",
+      "category": "Mouse / Teclados / Gaming",
+      "id": "teclado-logitech-k270-espanol-negro",
+      "description": "Teclado Logitech K270 Español Negro. Distribución en español con tecla Ñ."
     },
     {
       "name": "Mochila Targus Terra EcoSmart 15-16\"",
@@ -769,18 +783,60 @@
       "description": "La mochila complementa tu look profesional a la vez que te permite hacer la transici?n sin problemas a los senderos los fines de semana. Protege tu equipo mientras te mueves por las abarrotadas calles de la ciudad gracias a los cierres antirrobo integrados en los bolsillos principales. Cuenta con cubierta para la lluvia y arn?s frontal para el casco. Con un forro interior fabricado con materiales reciclados, esta mochila se ha dise?ado para proteger tus objetos esenciales y el medio ambiente. Duradera y cuidadosamente dise?ada, te permite seguir aventur?ndote con estilo durante a?os."
     },
     {
-      "name": "Teclado Inalambrico Targus Plegable Negro",
+      "name": "Mochila Targus Avila 15-16\"",
       "stock": 1,
-      "price_usd": 23,
+      "price_usd": 58,
       "images": [
-        "/assets/products/Teclado Bluetooth/1.jpg",
-        "/assets/products/Teclado Bluetooth/2.jpg",
-        "/assets/products/Teclado Bluetooth/3.jpg"
+        "/assets/products/Mochila Targus Avila/1.jpg",
+        "/assets/products/Mochila Targus Avila/2.jpg",
+        "/assets/products/Mochila Targus Avila/3.jpg"
       ],
-      "folder": "/assets/products/Teclado Bluetooth/",
-      "category": "Mouse / Teclados / Gaming",
-      "id": "teclado-plegable-ergo",
-      "description": "Despliega este teclado ligero de bolsillo, alimentado por una batería recargable con autonomía de 36 horas, y estarás listo para todo durante muchas horas seguidas. Dotado de un diseño ergonómico dividido que permite una posición natural de las muñecas, evitando así tener que forzar las manos y las muñecas a enderezarse. Gracias a la fiable conexión Bluetooth 5.1, empareja y guarda tu smartphone iOS, Android o Windows, tablet o portátil."
+      "folder": "/assets/products/Mochila Targus Avila/",
+      "category": "Mochilas",
+      "id": "mochila-targus-avila-15-16",
+      "description": "La mochila ?vila de 15-16\" es perfecta para llevar a diario y atraer todas las miradas. Cremallera para el port?til que mantiene tu tecnolog?a segura, adem?s de un compartimento principal secundario con multitud de bolsillos para una organizaci?n sin esfuerzo. Un bolsillo oculto en la parte posterior a?ade una capa de seguridad para tus objetos de valor, mientras que las correas acolchadas ajustables para los hombros te ofrecen comodidad incluso en los d?as m?s largos. Herrajes met?licos de primera calidad con detalles de piel vegana. Fabricado con 14 botellas de agua recicladas y otros materiales reciclados."
+    },
+    {
+      "name": "Funda Targus Intellect Pocket Negra 16\"",
+      "stock": 10,
+      "price_usd": 13.42,
+      "images": [
+        "/assets/products/funda-targus-intellect-pocket-negra-16/DSC_0001-web-1600.jpg",
+        "/assets/products/funda-targus-intellect-pocket-negra-16/DSC_0002-web-1600.jpg",
+        "/assets/products/funda-targus-intellect-pocket-negra-16/DSC_0006-web-1600.jpg"
+      ],
+      "folder": "/assets/products/funda-targus-intellect-pocket-negra-16/",
+      "category": "Mochilas",
+      "id": "funda-targus-intellect-pocket-negra-16",
+      "description": "Funda Targus Intellect Pocket Negra 16\"."
+    },
+    {
+      "name": "Funda Targus Puffer Negra",
+      "stock": 5,
+      "price_usd": 24.93,
+      "images": [
+        "/assets/products/funda-targus-puffer-negra/DSC_0034-web-1600.jpg",
+        "/assets/products/funda-targus-puffer-negra/DSC_0006-web-1600.jpg",
+        "/assets/products/funda-targus-puffer-negra/DSC_0003-web-1600.jpg"
+      ],
+      "folder": "/assets/products/funda-targus-puffer-negra/",
+      "category": "Mochilas",
+      "id": "funda-targus-puffer-negra",
+      "description": "Funda Targus Puffer Negra."
+    },
+    {
+      "name": "Funda Targus Puffer Azul",
+      "stock": 5,
+      "price_usd": 24.93,
+      "images": [
+        "/assets/products/funda-targus-puffer-azul/DSC_0019-web-1600.jpg",
+        "/assets/products/funda-targus-puffer-azul/DSC_0016-web-1600.jpg",
+        "/assets/products/funda-targus-puffer-azul/DSC_0030-web-1600.jpg"
+      ],
+      "folder": "/assets/products/funda-targus-puffer-azul/",
+      "category": "Mochilas",
+      "id": "funda-targus-puffer-azul",
+      "description": "Funda Targus Puffer Azul."
     }
   ]
 }

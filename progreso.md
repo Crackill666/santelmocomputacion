@@ -4085,3 +4085,72 @@ Mostrar al ingresar a `Inicio` el aviso visual de cierre correspondiente al juev
 - Sin referencias activas al aviso fuera del historial de `progreso.md`.
 - `git diff --check` sin errores.
 - Cambio local listo para subir al sitio publicado.
+
+## 85) Imagenes: Mochila Targus Intellect Essential Carga Superior (2026-11-17)
+
+- Se reemplazaron las cuatro imagenes de la galeria por las fotos originales `DSC_0001.JPG`, `DSC_0005.JPG` y `DSC_0006.JPG`, en ese orden; `DSC_0001` queda como portada.
+- Fuente: `C:\IMAGENES\Mochila Targus Intellect Essentials CargaSuperior`.
+- Se generaron copias web JPEG con lado mayor de 1600 px, calidad 90 y proporcion original, conservando los originales y las imagenes anteriores.
+- Se modifico solamente el campo `images` de este producto en `assets/data/products.json`; la mochila Advanced conserva su galeria.
+- Respaldo previo y hashes de las fuentes: `C:\STC WEB\_respaldos\STC_antes_Essential_CargaSuperior_20261117_185117_054212`.
+- Verificacion: JSON valido, tres imagenes existentes y legibles, y sin cambios en los demas productos respecto del respaldo inmediato.
+
+## 86) Nombre e imagenes: Mochila Targus Intellect 15-16 pulgadas (2026-11-17)
+
+- Se cambio el nombre visible a `Mochila Targus Intellect 15-16 "` y se actualizo la descripcion breve que repetia el nombre anterior.
+- Se reemplazo la galeria por `DSC_0005.JPG`, `DSC_0009.JPG` y `DSC_0014.JPG`, en ese orden; `DSC_0005` queda como portada.
+- Fuente: `C:\IMAGENES\Mochila Targus Intellect 16L`.
+- Copias web JPEG con lado mayor de 1600 px, calidad 90 y proporcion original. Se conservaron las fuentes y las imagenes anteriores.
+- Se mantuvieron precio, stock, categoria e identificador.
+- Respaldo previo y hashes: `C:\STC WEB\_respaldos\STC_antes_Intellect_16L_20261117_185958_509042`.
+- Verificacion: JSON valido, tres imagenes legibles y sin cambios en los demas productos respecto del respaldo inmediato.
+
+## 87) Orden de mochilas Intellect (2026-11-17)
+
+- Se ordenaron las primeras cinco mochilas: Intellect, Intellect Essential, Intellect Essential Carga Superior, Intellect Advanced e Intellect Advanced NuevoModelo.
+- Se cambio el orden de los productos de la categoria `Mochilas` en `assets/data/products.json`. El showroom y el catalogo en orden `Relevancia` respetan ese orden.
+- Las demas mochilas y fundas siguen a continuacion en su orden anterior.
+- Se conservaron los datos de los 56 productos y las posiciones de las otras categorias.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_orden_Intellect_20261117_190438_482797\products.json`.
+- Verificacion: JSON valido y comparacion contra respaldo para comprobar el orden solicitado y que no cambiaron los datos de los productos.
+
+## 88) Tercera fila y portadas de mochilas (2026-11-17)
+
+- Se ubicaron Ascend, Geolite Essential y Geolite Advanced EcoSmart en las posiciones 7, 8 y 9 de `Mochilas`, correspondientes a la tercera fila en la vista de tres columnas.
+- Se intercambiaron la primera y segunda imagen de la galeria de esos tres productos. Las portadas son ahora Ascend `2.jpg`, Geolite Essential `2.JPG` y Geolite Advanced EcoSmart `3.JPG` (su segunda foto anterior).
+- Se conservaron las primeras seis posiciones y el orden relativo de los productos restantes.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_tercera_fila_mochilas_20261117_190940_688252\products.json`.
+- Verificacion: JSON valido, imagenes legibles, 56 productos y comparacion contra respaldo para comprobar que solo cambiaron el orden de mochilas y las tres galerias indicadas.
+
+## 89) Correccion de portada Ascend (2026-11-17)
+
+- Por indicacion posterior, se puso como portada de Ascend la imagen que estaba segunda y la portada anterior paso al segundo lugar.
+- Orden resultante: `1.jpg`, `2.jpg`, `3.JPG`.
+- Solo se modifico la galeria de Ascend; se conservo el orden de las mochilas y las otras galerias.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_portada_Ascend_20261117_191128_180867\products.json`.
+- Verificacion: JSON valido, fotos legibles y comparacion contra respaldo confirma solo el intercambio solicitado.
+
+## 90) Alta: Mochila Targus Classic Negra 16 pulgadas (2026-11-17)
+
+- Nombre: `Mochila Targus Classic Negra 16"`. Categoria: `Mochilas`.
+- Precio confirmado por el usuario: USD `39,40`. Stock: `3`.
+- Fotos originales desde `C:\IMAGENES\Mochila Targus Classic 16`: `classicA.jpg` (portada), `classicB.jpg`, `classicC.jpg`. Se copiaron sin recomprimir, conservando los originales.
+- Ubicacion: despues de Terra EcoSmart y antes de las fundas, manteniendo las tres primeras filas previamente ordenadas.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_alta_Classic_20261117_191954_467251\products.json`.
+- Verificacion: JSON valido, 57 productos, identificadores unicos, tres imagenes legibles e identicas a sus fuentes y los 56 productos previos sin cambios.
+
+## 91) Cuarta fila de mochilas (2026-11-17)
+
+- Se ubicaron City, Classic y Terra EcoSmart en las posiciones 10, 11 y 12 de `Mochilas`, correspondientes a la cuarta fila en la vista de tres columnas.
+- Se conservaron las primeras tres filas, los datos e imagenes de los 57 productos y el orden relativo de las mochilas y fundas restantes.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_cuarta_fila_mochilas_20261117_192202_577558\products.json`.
+- Verificacion: JSON valido, cuarta fila en el orden solicitado y comparacion contra respaldo sin cambios en datos ni otras categorias.
+
+## 92) Cierre y continuidad (2026-11-17)
+
+- Por pedido del usuario se guardo el trabajo y se preparo respaldo para continuar el 2026-11-18.
+- Catalogo actual: 57 productos. Se conservaron nombres, precios, stock, fotos y el orden de mochilas acordado.
+- Se actualizo `PROJECT_STATUS.md` con el estado actual, filas finales y pendientes para cargar mas productos, realizar ajustes y revisar antes de subir.
+- Cambios locales pendientes de commit/publicacion; el usuario indico que subira las modificaciones despues.
+- Respaldo de archivos modificados y nuevos: `C:\STC WEB\_respaldos\STC_cierre_20261117_192447_628588\cambios_locales.zip`.
+- Verificacion de cierre: JSON valido, identificadores unicos y contenido del respaldo comprobado contra los archivos originales mediante SHA-256.

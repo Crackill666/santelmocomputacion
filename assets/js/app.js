@@ -211,6 +211,7 @@
   function renderProductCard(p, hotspotId, idx){
     const card = document.createElement("div");
     card.className = "card card-product";
+    if(p.category === "Mochilas" || p.category_id === "mochilas") card.classList.add("card-mochilas");
 
     const img0 = (p.images && p.images[0]) ? p.images[0] : "./assets/img/placeholder.jpg";
     const stockText = stockLevelText(p.stock);
@@ -290,8 +291,9 @@
   function renderProductDetail(p){
     const wrap = document.createElement("div");
     wrap.className = "product";
+    if(p.category === "Mochilas" || p.category_id === "mochilas") wrap.classList.add("product-mochilas");
 
-    const imgs = (p.images && p.images.length) ? p.images.slice(0,3) : ["./assets/img/placeholder.jpg"];
+    const imgs = (p.images && p.images.length) ? p.images.slice() : ["./assets/img/placeholder.jpg"];
     while(imgs.length < 3) imgs.push(imgs[imgs.length-1]);
 
     const usd = window.Currency.fmtUSD(Number(p.price_usd||0));

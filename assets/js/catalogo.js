@@ -61,8 +61,9 @@
   function renderProductDetail(p){
     const wrap = document.createElement("div");
     wrap.className = "product";
+    if(p.category === "Mochilas" || p.category_id === "mochilas") wrap.classList.add("product-mochilas");
 
-    const imgs0 = (p.images && p.images.length) ? p.images.slice(0,3) : ["./assets/img/placeholder.jpg"];
+    const imgs0 = (p.images && p.images.length) ? p.images.slice() : ["./assets/img/placeholder.jpg"];
     const imgs = imgs0.slice();
     while(imgs.length < 3) imgs.push(imgs[imgs.length-1]);
 
@@ -231,6 +232,7 @@
   function renderCard(p){
     const card = document.createElement("article");
     card.className = "card";
+    if(p.category === "Mochilas" || p.category_id === "mochilas") card.classList.add("card-mochilas");
 
     const img0 = (p.images && p.images[0]) ? p.images[0] : "./assets/img/placeholder.jpg";
     
