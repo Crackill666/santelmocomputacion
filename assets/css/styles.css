@@ -114,6 +114,21 @@ img{max-width:100%; display:block}
   background: rgba(255,255,255,0.06);
   border-color: var(--stroke);
 }
+@media (min-width: 769px){
+  .topbar .nav{
+    min-width:0;
+    flex-wrap:wrap;
+  }
+  .topbar .nav a{
+    font-size:16px;
+    font-weight:600;
+    color:#F1F5F9;
+    white-space:nowrap;
+  }
+  .topbar.is-scrolled{
+    background:rgba(11,15,23,.62);
+  }
+}
 .nav a.nav-featured{
   display:inline-flex;
   align-items:center;

@@ -1,13 +1,21 @@
 # PROJECT STATUS - Santelmo Computacion
 
-Fecha de actualizacion: 2026-11-17
+Fecha de actualizacion: 2026-11-18
 Estado general: SISTEMA LOCAL OPERATIVO + CHECKOUT CON 3 METODOS DE ENTREGA (preparado para sucursal Correo Argentino sin credenciales reales)
 
-## Retomar el 2026-11-18: catalogo e imagenes locales
+## Cierre del 2026-11-18: estado para continuar
 
 - Trabajo guardado en disco. Los cambios siguen locales, pendientes de commit y de subir por el usuario.
-- Catalogo actual: 57 productos. Frente a HEAD hay 10 altas y 6 bajas; los cambios anteriores a esta sesion se conservaron.
-- Ultima alta: Mochila Targus Classic Negra 16", USD 39,40, stock 3; fotos classicA (portada), classicB y classicC.
+- Tanda del dia documentada en `progreso.md`, secciones 93 a 99: dos pendrives, horario de Contacto, dolar BNA, legibilidad de navegacion y WhatsApp personal con origen web.
+- Catalogo actual: 59 productos. Al iniciar esta sesion Git estaba limpio; se agregaron dos productos en Almacenamiento.
+- Ultimas altas: Pendrive Sandisk Cruzer Blade 64GB (USD 11,35) y Pendrive Lexar V40 64GB (USD 12,60), stock 2 cada uno.
+- Cada pendrive tiene tres fotos copiadas sin recomprimir desde C:\IMAGENES; imagen `_a.png` como portada, seguida por `_b.jpg` y `_c.jpg`.
+- Contacto: horario visible actualizado a `Lunes a Viernes de 10 hs a 17 hs`.
+- Cotizacion: se reemplazo Binance/USDT por dolar billete venta Banco Nacion, mediante MonedAPI (`/api/v2/usd/bna`, campo `sell`). Barra y conversiones ARS usan la misma tasa; scripts versionados `20261118-bna-venta`.
+- Texto final de la barra: `Dolar BNA`, sin la palabra venta; se sigue usando el valor vendedor. `currency.js` versionado `20261118-bna-label2`.
+- Navegacion de escritorio: enlaces 16 px, peso 600, color #F1F5F9. Barra sticky y blur 12 px conservados; fondo pasa de opacidad .55 a .62 al desplazarse mas de 8 px. Estilos mobile conservados. Revision visual pendiente por bloqueo de Computer Use al identificar la URL de Edge.
+- WhatsApp: consultas web, retiro y enlaces de correos dirigidos a `5491132604538`. Mensajes identifican su origen en la web; consultas por producto conservan nombre y precios. Telefono de contacto publicado sigue siendo `+54 11 3260-4541`. Scripts de contacto versionados `20261118-whatsapp-web`; cambio en correos requiere publicar tambien backend.
+- Ultima alta de mochilas: Mochila Targus Classic Negra 16", USD 39,40, stock 3; fotos classicA (portada), classicB y classicC.
 - Intellect renombrada a `Mochila Targus Intellect 15-16 "`; fotos DSC_0005, DSC_0009 y DSC_0014.
 - Essential Carga Superior: fotos DSC_0001, DSC_0005 y DSC_0006.
 - Advanced NuevoModelo conserva DSC_0022, DSC_0020 y DSC_0028. No se aplico la seleccion ambigua 1, 5 y 6: el usuario aclaro que se referia a Essential Carga Superior.
@@ -28,13 +36,20 @@ Estado general: SISTEMA LOCAL OPERATIVO + CHECKOUT CON 3 METODOS DE ENTREGA (pre
 - Continuar cargando los productos que indique el usuario y realizar los ajustes que pida.
 - Revisar visualmente el catalogo y las imagenes antes de subir los cambios.
 - Incluir tanto HTML/CSS/JS y products.json como las nuevas carpetas y fotos de assets/products al subir.
-- No se publico ni se hizo push al cierre de esta sesion. No se cambiaron backend, pagos ni pedidos durante estas tareas.
+- Publicar frontend completo: HTML modificados, CSS, JS (incluido el nuevo `navigation.js`), `products.json` y las seis fotos nuevas de los pendrives. Conservar los versionados de cache actuales.
+- Publicar tambien `server/services/emailService.js` en el backend para actualizar los enlaces WhatsApp de los correos. No se modificaron la logica de pagos ni los pedidos persistidos.
+- Luego de publicar, probar una consulta general y una por producto desde otro WhatsApp: destino 11 3260-4538 y mensaje con origen web. No se enviaron mensajes durante estas tareas.
+- Completar la revision visual de la barra en escritorio (arriba y al bajar sobre la foto clara) y celular, incluidos los clics del menu. La comprobacion visual quedo pendiente por bloqueo de Computer Use; las verificaciones de codigo pasaron.
+- El cambio de horario se limito a Contacto. La configuracion y correos de retiro conservan su horario anterior; unificarlo solo si el usuario lo solicita.
+- Comprobaciones realizadas durante la sesion: JSON e imagenes validados; cuatro pruebas de moneda aprobadas y consulta de tasa en vivo; conversiones y mensajes de WhatsApp comprobados; smoke de checkout/envios/admin aprobado.
+- No se realizo commit, push ni publicacion.
 - Referencias antiguas a imagenes faltantes detectadas (no se corrigieron en esta tanda):
 - `/assets/products/Soporte TV/3.jpg` (Soporte TV).
 - `/assets/products/Soporte celular Moto-Bici wa1/2.jpg` (Soporte celular Moto-Bici wa1).
 - `/assets/products/Soporte celular Moto-Bici wa1/3.jpg` (Soporte celular Moto-Bici wa1).
-- Respaldo de todos los archivos modificados y nuevos: `C:\STC WEB\_respaldos\STC_cierre_20261117_192447_628588\cambios_locales.zip`. Incluye manifiesto SHA-256 y referencia del commit base.
-- Detalle de cambios de esta sesion: `progreso.md`, secciones 85 a 92. El contenido siguiente conserva el historial previo.
+- Respaldo de cierre actual (archivos modificados y nuevos): `C:\STC WEB\_respaldos\STC_cierre_20261118_153547_9684053\cambios_locales.zip`, con manifiesto SHA-256 y referencia del commit base. El respaldo del 17/11 se conserva.
+- Respaldo previo al alta de pendrives: `C:\STC WEB\_respaldos\STC_antes_pendrives_64GB_20261118_143958_1551659`.
+- Detalle de cambios recientes: `progreso.md`, secciones 85 a 99. El contenido siguiente conserva el historial previo.
 
 ## Nota de sincronizacion
 

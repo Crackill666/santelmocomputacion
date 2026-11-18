@@ -142,7 +142,7 @@
         if(noteEl) noteEl.textContent = "";
       } else {
         arsEl.textContent = "$ARS —";
-        if(noteEl) noteEl.textContent = "Sin cotización (Binance).";
+        if(noteEl) noteEl.textContent = "Sin cotización del dólar venta Banco Nación.";
       }
     };
     updateArs(window.Currency.getState());
@@ -169,9 +169,7 @@
 
 \u00BFLo tienen disponible? \u00BFC\u00F3mo ser\u00EDa el env\u00EDo?`;
 
-        const waNumber = String(whatsappNumber || "").replace(/[^\d]/g, "");
-        const waBase = waNumber ? "https://wa.me/" + waNumber : "https://wa.me/";
-        const url = waBase + "?text=" + encodeURIComponent(message);
+        const url = window.Utils.buildWhatsAppUrl({ number: whatsappNumber, text: message });
         window.open(url, "_blank", "noopener,noreferrer");
       });
     }

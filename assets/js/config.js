@@ -2,8 +2,8 @@
 window.STORE_CONFIG = {
   storeName: "San Telmo Computacion",
   // Numero WhatsApp en formato internacional sin "+".
-  whatsappNumber: "5491132604541",
-  whatsappDefaultText: "Hola! Quiero hacer una consulta.",
+  whatsappNumber: "5491132604538",
+  whatsappDefaultText: "Hola, te escribo desde la web de Santelmo Computación. Quisiera hacer una consulta.",
   address: "San Martin 50 Piso 8 Oficina 166, Ciudad Autonoma de Buenos Aires",
   phone: "+54 11 3260-4541",
   email: "info@santelmocomputacion.com.ar",
@@ -15,7 +15,7 @@ window.STORE_CONFIG = {
     address: "San Martin 50 Piso 8 Oficina 166",
     locality: "Ciudad Autonoma de Buenos Aires",
     hours: "Lunes a Viernes de 10:00 a 18:00",
-    whatsappNumber: "5491132604541",
+    whatsappNumber: "5491132604538",
   },
 
   // Opcional: URL base del backend API (ej: "http://localhost:3000").

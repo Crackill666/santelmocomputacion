@@ -1,6 +1,6 @@
 ﻿# Progreso del proyecto - Santelmo Computacion
 
-Fecha de corte: 2026-08-21
+Fecha de corte: 2026-11-18
 
 ## 1) Estado general del proyecto
 
@@ -4154,3 +4154,77 @@ Mostrar al ingresar a `Inicio` el aviso visual de cierre correspondiente al juev
 - Cambios locales pendientes de commit/publicacion; el usuario indico que subira las modificaciones despues.
 - Respaldo de archivos modificados y nuevos: `C:\STC WEB\_respaldos\STC_cierre_20261117_192447_628588\cambios_locales.zip`.
 - Verificacion de cierre: JSON valido, identificadores unicos y contenido del respaldo comprobado contra los archivos originales mediante SHA-256.
+
+## 93) Almacenamiento: alta de dos pendrives de 64GB (2026-11-18)
+
+- Se agregaron `Pendrive Sandisk Cruzer Blade 64GB`, USD `11,35`, y `Pendrive Lexar V40 64GB`, USD `12,60`, en categoria `Almacenamiento`, despues de los pendrives existentes.
+- Stock confirmado por el usuario: `2` unidades de cada producto.
+- Se copiaron las tres fotos de cada carpeta desde `C:\IMAGENES`, sin recomprimir ni modificar los originales. Orden de galerias: `_a.png` (portada), `_b.jpg`, `_c.jpg`.
+- Carpetas nuevas: `assets/products/Pendrive Sandisk Cruzer Blade 64GB/` y `assets/products/Pendrive Lexar V40 64gb/`.
+- Descripciones breves basadas en el nombre y capacidad indicados por el usuario.
+- Catalogo actualizado: `59` productos. Los 57 productos anteriores y su orden se conservaron.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_pendrives_64GB_20261118_143958_1551659`.
+- Verificacion: JSON valido, identificadores unicos, precios y stock correctos, seis imagenes legibles con nombres exactos y copias identicas a los originales (SHA-256).
+- Cambios locales en `products.json`, fotos y documentos de continuidad; pendientes de commit y publicacion.
+
+## 94) Contacto: cambio de horario (2026-11-18)
+
+- Se actualizo el horario visible en `contacto.html` a `Lunes a Viernes de 10 hs a 17 hs`, por pedido del usuario.
+- Cambio local pendiente de publicacion.
+
+## 95) Cotizacion: dolar billete venta del Banco Nacion (2026-11-18)
+
+- Se reemplazo la consulta Binance USDTARS en `assets/js/currency.js` por `https://monedapi.ar/api/v2/usd/bna`, que identifica explicitamente Banco Nacion. Se toma `sell` (venta), validando moneda USD, origen BNA y valor positivo.
+- Documentacion de la fuente: `https://monedapi.ar/docs/currencies`. Se verifico CORS habilitado y coincidencia del valor consultado con la pizarra de billetes en `https://www.bna.com.ar/Personas`.
+- La barra muestra `Dolar BNA venta` y las conversiones ARS de productos usan esa misma tasa. Se actualizaron los textos de Catalogo/Novedades y los placeholders de las paginas con cotizacion.
+- Se conserva la actualizacion automatica existente. La consulta tiene timeout de 12 segundos; si falla se conserva la ultima tasa valida y el tooltip informa el problema. Sin una cotizacion inicial valida, los productos muestran solo su precio USD.
+- El tooltip indica fuente y fecha de ultima confirmacion informada por la API (`lastScrapedAt`).
+- Scripts de moneda y consumidores modificados versionados `20261118-bna-venta` en los ocho HTML que cargan `currency.js`.
+- Verificacion: cuatro pruebas en `tests/currency.test.js` (venta vs compra, conversiones, respuestas invalidas, falla inicial, conservacion y recuperacion); integracion con la API en vivo y verificacion de textos/versionado. Sin cambios en precios USD ni backend.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_cotizacion_BNA_20261118_145804_6992246`.
+- Cambios locales pendientes de commit y publicacion.
+
+## 96) Barra: simplificacion del texto de cotizacion (2026-11-18)
+
+- Por pedido del usuario se quito `venta` de la etiqueta de cotizacion: ahora muestra `Dolar BNA`, tanto al cargar como al recibir el valor.
+- Se conserva la cotizacion vendedora del Banco Nacion para todas las conversiones.
+- Se actualizaron los placeholders HTML y la comprobacion existente de la etiqueta; `currency.js` versionado `20261118-bna-label2` en las ocho paginas que lo cargan.
+- Cambio local pendiente de publicacion.
+
+## 97) Navegacion: legibilidad en escritorio (2026-11-18)
+
+- Se ajustaron solo los enlaces de la barra en escritorio (desde 769 px): 16 px, peso 600, blanco suave `#F1F5F9`, incluidos activo y hover. Se permite envolver el menu en anchos intermedios para acomodar el mayor tamano de letra.
+- Se conservaron `position: sticky`, `top: 0`, desenfoque de 12 px y fondo inicial `rgba(11,15,23,.55)`.
+- Nuevo `assets/js/navigation.js`: alterna la clase `is-scrolled` al pasar 8 px, con listener pasivo y restauracion `pageshow`. En escritorio el fondo pasa a `rgba(11,15,23,.62)`; vuelve al original al subir.
+- Sobre blanco puro detras de la barra, el contraste calculado con el texto nuevo pasa de 3,87:1 con .55 a 4,93:1 con .62. La barra sigue siendo transparente.
+- Se conservaron las reglas mobile existentes (12 px y menu con salto de linea), los enlaces, destinos y estados activos de las ocho paginas publicas.
+- CSS y script de navegacion versionados `20261118-nav-legible`. Sin cambios en contenido, catalogo, precios, backend ni otras secciones visuales.
+- Verificacion de codigo: estado inicial, scroll, vuelta arriba y restauracion; comprobacion contra respaldo de estilos mobile y de cambios HTML limitados a CSS/script; sintaxis JS correcta, recurso local HTTP 200 y diff sin errores.
+- La revision visual en escritorio/celular queda pendiente: el host de navegador no estaba disponible y Computer Use detuvo la sesion al no poder determinar con certeza la URL de Edge. No se completo una inspeccion visual ni prueba de clics.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_nav_legible_20261118_150746_8800566`.
+- Cambios locales pendientes de publicacion.
+
+## 98) WhatsApp: consultas web al telefono personal (2026-11-18)
+
+- Usuario identifico el numero anterior `1132604541` y su numero personal `1132604538`. Se configuro WhatsApp como `5491132604538` (tambien para retiro), conservando el telefono publicado `+54 11 3260-4541`.
+- Mensaje general: `Hola, te escribo desde la web de Santelmo Computacion. Quisiera hacer una consulta.` (con tilde en el codigo).
+- El constructor compartido de enlaces agrega el origen web a las consultas especificas sin duplicarlo; conserva producto, precios, caracteres especiales y saltos de linea. Los modales de Inicio y Catalogo ahora usan ese constructor.
+- Enlaces de WhatsApp de los correos de compra tambien usan el numero nuevo e incluyen referencia a la compra web y numero de pedido. El cambio de correos requiere desplegar `server/services/emailService.js`.
+- Scripts modificados de contacto/configuracion versionados `20261118-whatsapp-web` en las paginas que los cargan, incluidos checkout-success y administracion.
+- Verificacion: URLs wa.me al numero correcto, telefono publicado conservado, origen unico y datos de productos preservados; sintaxis correcta y prueba smoke de checkout/envios/admin aprobada. No se enviaron mensajes de WhatsApp para probar la recepcion.
+- Respaldo previo: `C:\STC WEB\_respaldos\STC_antes_whatsapp_personal_20261118_152622_3983357`.
+- Cambios locales pendientes de publicacion.
+
+## 99) Cierre: guardado completo y continuidad (2026-11-18)
+
+- Por pedido del usuario se consolidaron todas las modificaciones del dia en `PROJECT_STATUS.md` y este historial (secciones 93 a 98), conservando el trabajo anterior.
+- Catalogo: 59 productos. Altas de Sandisk Cruzer Blade 64GB a USD 11,35 y Lexar V40 64GB a USD 12,60, stock 2 cada uno y tres imagenes por producto.
+- Contacto: horario visible de lunes a viernes de 10 hs a 17 hs.
+- Cotizacion: MonedAPI, dolar billete venta Banco Nacion, con etiqueta final `Dolar BNA`; conversiones en pesos usan la misma tasa. Se documentaron validaciones, timeout y conservacion de la ultima tasa ante fallas.
+- Navegacion: escritorio 16 px, peso 600 y #F1F5F9; barra sticky, transparencia y blur conservados, con leve oscurecimiento al bajar. Estilos mobile conservados; revision visual y prueba de clics pendientes por bloqueo del control de navegador.
+- WhatsApp: destino 11 3260-4538 en consultas, retiro y correos; mensajes identifican origen web y conservan datos de producto. Telefono publicado 11 3260-4541. No se enviaron mensajes para probar recepcion.
+- Verificaciones de la sesion: JSON/imagenes, pruebas de moneda y consulta en vivo, navegacion mediante comprobaciones de codigo, enlaces WhatsApp y smoke de checkout/envios/admin aprobados. Sin cambios persistidos en pedidos ni en logica de pagos.
+- Pendientes: publicar frontend incluyendo fotos y `navigation.js`; desplegar tambien `server/services/emailService.js` para WhatsApp en correos; verificar menu visualmente en escritorio/celular y recepcion de consultas desde otro telefono.
+- El horario de retiro en configuracion y correos conserva el valor anterior: el cambio solicitado se aplico solo a Contacto.
+- Respaldo completo de archivos modificados y nuevos: `C:\STC WEB\_respaldos\STC_cierre_20261118_153547_9684053\cambios_locales.zip`. Incluye `manifest.json` con hashes SHA-256, lista de archivos y commit base; contenido comprobado contra los archivos locales.
+- Estado final: trabajo guardado en disco y respaldado, pendiente de commit y publicacion. No se hizo push.

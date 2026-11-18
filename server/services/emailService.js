@@ -367,6 +367,7 @@ async function sendOrderEmail(order){
   const isRetailPickup = deliveryMethodRaw === "retail_pickup";
   const deliveryMethodLabel = isRetailPickup ? "Retiro en local" : "Envio a domicilio";
   const totalLabel = `${currency} ${amount.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const whatsappUrl = "https://wa.me/5491132604538?text=" + encodeURIComponent(`Hola, te escribo por una compra en la web de Santelmo Computación. Pedido: ${orderId}`);
 
   const deliveryContentHtml = isRetailPickup
     ? `
@@ -378,7 +379,7 @@ async function sendOrderEmail(order){
   <p><strong>Localidad:</strong> Ciudad Autonoma de Buenos Aires</p>
   <p><strong>Horario:</strong> Lunes a Viernes de 10:00 a 18:00</p>
   <p><strong>Telefono:</strong> +54 11 3260-4541</p>
-  <p><strong>WhatsApp:</strong> <a href="https://wa.me/5491132604541" style="color:#93c5fd; text-decoration:none;">5491132604541</a></p>
+  <p><strong>WhatsApp:</strong> <a href="${escapeHtml(whatsappUrl)}" style="color:#93c5fd; text-decoration:none;">5491132604538</a></p>
   <p><strong>Email:</strong> info@santelmocomputacion.com.ar</p>
 </div>
 
@@ -418,7 +419,7 @@ async function sendOrderEmail(order){
 
 ${deliveryContentHtml}
 
-<a href="https://wa.me/5491132604541" 
+<a href="${escapeHtml(whatsappUrl)}"
    style="display:inline-block; padding:12px 18px; background:#22c55e; color:#000; text-decoration:none; border-radius:6px; font-weight:bold;">
    Contactar por WhatsApp
 </a>

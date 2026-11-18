@@ -1,12 +1,17 @@
 (function(){
   function encodeWhatsAppText(text){
-    return encodeURIComponent(String(text||"").replace(/\s+/g," ").trim());
+    return encodeURIComponent(String(text||"").replace(/\r\n?/g,"\n").trim());
   }
 
   function buildWhatsAppUrl({ number, text }){
     const n = String(number||"").replace(/[^\d]/g,"");
     const base = n ? `https://wa.me/${n}` : "https://wa.me/";
-    return `${base}?text=${encodeWhatsAppText(text||"")}`;
+    let message = String(text||"").trim();
+    if(!message.includes("desde la web de Santelmo Computación")){
+      const detail = message.replace(/^Hola[!,.:\s]*/i, "");
+      message = "Hola, te escribo desde la web de Santelmo Computación." + (detail ? "\n\n" + detail : "");
+    }
+    return `${base}?text=${encodeWhatsAppText(message)}`;
   }
 
   function safeText(s, max=220){

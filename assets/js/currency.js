@@ -44,16 +44,21 @@
   }
 
   async function fetchRate(){
-    // Binance public API (USDTARS)
-    const url = "https://api.binance.com/api/v3/ticker/price?symbol=USDTARS";
+    // MonedAPI: cotizacion de billetes del Banco Nacion, lado vendedor.
+    const url = "https://monedapi.ar/api/v2/usd/bna";
+    const controller = new AbortController();
+    const timeout = setTimeout(()=> controller.abort(), 12_000);
     try{
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(url, { cache: "no-store", signal: controller.signal });
       if(!res.ok) throw new Error("HTTP " + res.status);
       const json = await res.json();
-      const rate = Number(json.price);
-      if(!Number.isFinite(rate)) throw new Error("Bad rate");
+      const rate = Number(json.sell);
+      const updatedAt = Date.parse(json.lastScrapedAt || json.updatedAt);
+      if(json.currency !== "USD" || json.origin !== "BNA" || !Number.isFinite(rate) || rate <= 0 || !Number.isFinite(updatedAt)){
+        throw new Error("Cotizacion Banco Nacion invalida");
+      }
       STATE.rate = rate;
-      STATE.updatedAt = Date.now();
+      STATE.updatedAt = updatedAt;
       STATE.error = null;
       notify();
       return rate;
@@ -62,6 +67,8 @@
       // keep previous rate if any; UI will decide what to show
       notify();
       return null;
+    }finally{
+      clearTimeout(timeout);
     }
   }
 
@@ -92,14 +99,16 @@
     el.style.display = "";
     subscribe((s)=>{
       if(!s.rate){
-        if(textEl) textEl.textContent = "USDT/ARS: —";
+        if(textEl) textEl.textContent = "Dólar BNA: —";
         if(metaEl) metaEl.textContent = s.error ? `No se pudo actualizar` : "";
+        el.title = s.error ? "No se pudo consultar el dólar venta del Banco Nación" : "Consultando dólar venta del Banco Nación";
         el.classList.add("is-error");
         return;
       }
-      el.classList.remove("is-error");
-      if(textEl) textEl.textContent = `USDT/ARS: ${fmtARS(s.rate).replace("$ARS", "$")}`;
-      if(metaEl) metaEl.textContent = ""; el.title = `Actualizado: ${fmtTime(s.updatedAt)}`;
+      el.classList.toggle("is-error", Boolean(s.error));
+      if(textEl) textEl.textContent = `Dólar BNA: ${fmtARS(s.rate).replace("$ARS", "$")}`;
+      if(metaEl) metaEl.textContent = s.error ? "No se pudo actualizar" : "";
+      el.title = `Banco Nación · Dólar billete venta · Fuente: MonedAPI · Actualizado: ${fmtTime(s.updatedAt)}${s.error ? " · No se pudo actualizar; se conserva la última cotización" : ""}`;
     });
   }
 

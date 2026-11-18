@@ -393,10 +393,7 @@
     };
 
     wrap.querySelector("[data-wa]").addEventListener("click", ()=>{
-      const waNumber = String(whatsappNumber || "").replace(/[^\d]/g, "");
-      const waBase = waNumber ? "https://wa.me/" + waNumber : "https://wa.me/";
-      const message = msg();
-      const url = waBase + "?text=" + encodeURIComponent(message);
+      const url = window.Utils.buildWhatsAppUrl({ number: whatsappNumber, text: msg() });
       window.open(url, "_blank", "noopener,noreferrer");
     });
 

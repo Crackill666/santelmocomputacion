@@ -181,6 +181,34 @@
       "description": "Pendrive Lexar S60 JUMPDRIVE 64 Gb USB 2.1"
     },
     {
+      "name": "Pendrive Sandisk Cruzer Blade 64GB",
+      "stock": 2,
+      "price_usd": 11.35,
+      "images": [
+        "/assets/products/Pendrive Sandisk Cruzer Blade 64GB/CruzerBlade_a.png",
+        "/assets/products/Pendrive Sandisk Cruzer Blade 64GB/CruzerBlade_b.jpg",
+        "/assets/products/Pendrive Sandisk Cruzer Blade 64GB/CruzerBlade_c.jpg"
+      ],
+      "folder": "/assets/products/Pendrive Sandisk Cruzer Blade 64GB/",
+      "category": "Almacenamiento",
+      "id": "pendrive-sandisk-cruzer-blade-64gb",
+      "description": "Pendrive Sandisk Cruzer Blade de 64GB."
+    },
+    {
+      "name": "Pendrive Lexar V40 64GB",
+      "stock": 2,
+      "price_usd": 12.6,
+      "images": [
+        "/assets/products/Pendrive Lexar V40 64gb/lexar V40_a.png",
+        "/assets/products/Pendrive Lexar V40 64gb/lexar V40_b.jpg",
+        "/assets/products/Pendrive Lexar V40 64gb/lexar V40_c.jpg"
+      ],
+      "folder": "/assets/products/Pendrive Lexar V40 64gb/",
+      "category": "Almacenamiento",
+      "id": "pendrive-lexar-v40-64gb",
+      "description": "Pendrive Lexar V40 de 64GB."
+    },
+    {
       "name": "Mochila Targus Intellect 15-16 \"",
       "stock": 15,
       "price_usd": 17.16,

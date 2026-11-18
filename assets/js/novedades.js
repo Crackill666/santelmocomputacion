@@ -90,7 +90,7 @@
       const updateArs = function(state){
         if(!state || !state.rate){
           arsEl.textContent = "$ARS -";
-          noteEl.textContent = "Sin cotizacion (Binance).";
+          noteEl.textContent = "Sin cotización del dólar venta Banco Nación.";
           return;
         }
         const arsNum = window.Currency.usdToArs(usdValue);
