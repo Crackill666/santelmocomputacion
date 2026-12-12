@@ -32,13 +32,6 @@
       .replace(/'/g, "&#39;");
   }
 
-  function getStockText(stock){
-    const n = Number(stock || 0);
-    if(n <= 0) return "Sin stock";
-    if(n <= 3) return "\u2714\uFE0F Disponible ahora";
-    if(n <= 5) return "\u2714\uFE0F Disponible ahora";
-    return "\u2714\uFE0F Disponible ahora";
-  }
 
   function getSafeText(text, max){
     if(window.Utils && typeof window.Utils.safeText === "function"){
@@ -76,7 +69,8 @@
     const ars = (state && state.rate && window.Currency && typeof window.Currency.usdToArs === "function" && typeof window.Currency.fmtARS === "function")
       ? window.Currency.fmtARS(window.Currency.usdToArs(usdValue))
       : "ARS (no disponible)";
-    return "Hola! Quiero comprar/consultar:\n" + (product.name || "Producto") + "\n" + usd + " - " + ars;
+    return "¡Hola! Quiero consultar por " + (product.name || "un producto") + "\n" + usd + " - " + ars
+      + "\n\n¿Lo tienen disponible para retirar en el local?";
   }
 
   function mountPriceAndActions(article, product){
@@ -84,7 +78,6 @@
     const arsEl = article.querySelector("[data-ars]");
     const noteEl = article.querySelector("[data-rate-note]");
     const buyBtn = article.querySelector("[data-buy]");
-    const checkoutBtn = article.querySelector("[data-buy-future]");
 
     if(window.Currency && arsEl && noteEl){
       const updateArs = function(state){
@@ -115,16 +108,7 @@
       });
     }
 
-    if(checkoutBtn){
-      checkoutBtn.addEventListener("click", function(e){
-        e.preventDefault();
-        if(window.Checkout && typeof window.Checkout.start === "function"){
-          window.Checkout.start(product, { source: "novedades", button: checkoutBtn });
-          return;
-        }
-        alert("Checkout no disponible por el momento.");
-      });
-    }
+    window.Checkout?.bindActions?.(product, buyBtn);
   }
 
   function renderProductDetail(product){
@@ -157,7 +141,7 @@
         <div class="product-info">
           <div class="product-title">${escapeHtml(product.name || "Producto")}</div>
           <div class="chip-row chip-row-stack" style="margin-top:8px">
-            <span class="chip">${getStockText(product.stock)}</span>
+            <span class="chip">${window.StoreData.stockText(product)}</span>
           </div>
           <div class="product-desc">${escapeHtml(product.description || "Sin descripcion").replace(/\n/g, "<br>")}</div>
           <div class="product-price">
@@ -167,15 +151,10 @@
           </div>
           <div class="product-actions">
             <button class="btn whatsapp btn-consultar" type="button" data-buy>Consultar por WhatsApp</button>
-            <button class="btn whatsapp btn-comprar" type="button" data-buy-future>Comprar ahora</button>
           </div>
           <div class="product-trust" aria-label="Beneficios de compra">
-            <div><span class="trust-ico" aria-hidden="true">&#10003;</span><span>Compra 100% segura con Mercado Pago</span></div>
-            <div><span class="trust-ico" aria-hidden="true">&#10003;</span><span>Envio a todo el pais o retiro en local</span></div>
-            <div><span class="trust-ico" aria-hidden="true">&#10003;</span><span>Asesoramiento rapido por WhatsApp</span></div>
-          </div>
-          <div class="buy-note" style="margin-top:6px; font-size:12px; opacity:0.8;">
-            Paga con Mercado Pago de forma segura
+            <div>Solo retiro personal sin cargo en CABA</div>
+            <div>Asesoramiento por WhatsApp</div>
           </div>
         </div>
       </div>
@@ -248,7 +227,7 @@
     const category = escapeHtml(catName);
     const icon = (window.Utils && typeof window.Utils.iconForCategory === "function") ? window.Utils.iconForCategory(catName) : "";
     const description = getSafeText(product.description || "", 120);
-    const stockText = getStockText(product.stock);
+    const stockText = window.StoreData.stockText(product);
     const img0 = (product.images && product.images[0]) ? product.images[0] : "./assets/img/placeholder.jpg";
     const usdValue = Number(product.price_usd || 0);
     const usdText = getUsdText(usdValue);

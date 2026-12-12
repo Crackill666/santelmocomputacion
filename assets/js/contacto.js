@@ -17,6 +17,7 @@
   if(brandName && cfg.storeName) brandName.textContent = cfg.storeName;
 
   set("[data-contact-address]", cfg.address);
+  if(cfg.pickupShowroom?.hours) set("[data-contact-hours]", cfg.pickupShowroom.hours);
   set("[data-contact-phone]", cfg.phone);
   set("[data-contact-email]", cfg.email);
 

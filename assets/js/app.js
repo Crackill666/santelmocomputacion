@@ -6,13 +6,6 @@
 
   const modal = window.UIModal.createModal();
 
-  function stockLevelText(stock){
-    const stockNum = Number(stock || 0);
-    if(stockNum <= 0) return "Sin stock";
-    if(stockNum <= 3) return "\u2714\uFE0F Disponible ahora";
-    if(stockNum <= 5) return "\u2714\uFE0F Disponible ahora";
-    return "\u2714\uFE0F Disponible ahora";
-  }
 
 
   let DATA = null;
@@ -214,7 +207,7 @@
     if(p.category === "Mochilas" || p.category_id === "mochilas") card.classList.add("card-mochilas");
 
     const img0 = (p.images && p.images[0]) ? p.images[0] : "./assets/img/placeholder.jpg";
-    const stockText = stockLevelText(p.stock);
+    const stockText = window.StoreData.stockText(p);
 
     card.innerHTML = `
       <div class="card-media">
@@ -315,7 +308,7 @@
           <div class="product-title">${p.name || "Producto"}</div>
 
           <div class="chip-row chip-row-stack" style="margin-top:8px">
-            <span class="chip">${stockLevelText(p.stock)}</span>
+            <span class="chip">${window.StoreData.stockText(p)}</span>
           </div>
 
           <div class="product-desc">${window.Utils.escapeHtml(p.description || "—").replace(/\n/g, "<br>")}</div>
@@ -328,15 +321,10 @@
 
           <div class="product-actions">
             <button class="btn whatsapp btn-consultar" type="button" data-wa>Consultar por WhatsApp</button>
-            <button class="btn whatsapp btn-comprar" type="button" data-buy-future>Comprar ahora</button>
           </div>
           <div class="product-trust" aria-label="Beneficios de compra">
-            <div><span class="trust-ico" aria-hidden="true">&#10003;</span><span>Compra 100% segura con Mercado Pago</span></div>
-            <div><span class="trust-ico" aria-hidden="true">&#10003;</span><span>Env&iacute;o a todo el pa&iacute;s o retiro en local</span></div>
-            <div><span class="trust-ico" aria-hidden="true">&#10003;</span><span>Asesoramiento r&aacute;pido por WhatsApp</span></div>
-          </div>
-          <div class="buy-note" style="margin-top:6px; font-size:12px; opacity:0.8;">
-            Pag&aacute; con Mercado Pago de forma segura
+            <div>Solo retiro personal sin cargo en CABA</div>
+            <div>Asesoramiento por WhatsApp</div>
           </div>
         </div>
         </div>
@@ -383,12 +371,12 @@
         ? Number(arsAmount).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
         : "no disponible";
       const product = { nombre: productName };
-      const message = `Hola! Quiero consultar por este producto:
+      const message = `¡Hola! Quiero consultar por este producto.
 
 * ${product.nombre}
   USD ${priceUsd} \u2014 $ARS ${priceArs}
 
-\u00BFLo tienen disponible? \u00BFC\u00F3mo ser\u00EDa el env\u00EDo?`;
+¿Lo tienen disponible para retirar en el local?`;
       return message;
     };
 
@@ -397,17 +385,7 @@
       window.open(url, "_blank", "noopener,noreferrer");
     });
 
-    const buyBtn = wrap.querySelector("[data-buy-future]");
-    if(buyBtn){
-      buyBtn.addEventListener("click", (e)=>{
-        e.preventDefault();
-        if(window.Checkout && typeof window.Checkout.start === "function"){
-          window.Checkout.start(p, { source: "showroom_modal", button: buyBtn });
-          return;
-        }
-        alert("Checkout no disponible por el momento.");
-      });
-    }
+    window.Checkout?.bindActions?.(p, wrap.querySelector("[data-wa]"));
 
     return wrap;
   }
