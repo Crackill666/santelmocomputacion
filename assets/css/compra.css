@@ -32,3 +32,159 @@
   .retiro-info span { grid-column: 1 / -1; }
   .retiro-info a { grid-column: 2; grid-row: 1; min-height: 28px; }
 }
+/* La ficha ya tiene controles para cerrar y consultar por WhatsApp. */
+body:has(.modal.open) :is(.fab, .scroll-top-btn) { visibility: hidden; }
+.product-actions .btn[data-buy-future]:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.compra {
+  color-scheme: dark;
+  width: min(506px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: 24px;
+  border: 1px solid #334257;
+  border-radius: 22px;
+  background: #101a29;
+  color: #f6f9ff;
+  box-shadow: 0 22px 80px #0009;
+  font-size: 15px;
+  line-height: 1.4;
+  overscroll-behavior: contain;
+}
+.compra::backdrop { background: #030814b8; backdrop-filter: blur(6px); }
+.compra [hidden] { display: none; }
+.compra :is(h2, p, fieldset, legend) { padding: 0; margin: 0; border: 0; }
+.compra h2 { font-size: 25px; letter-spacing: -.035em; }
+.compra svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.compra button {
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  color: inherit;
+  padding: 0;
+}
+.compra button:not(:disabled):hover { background: #ffffff14; }
+.compra button:disabled { color: #78889e; cursor: default; }
+.compra :focus-visible { outline: 2px solid #69e5af; outline-offset: 2px; }
+.compra header, .compra-producto, .compra-total, .compra-local, .compra-cantidad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.compra header button { background: #ffffff0b; }
+.compra-producto { margin: 18px 0; }
+.compra-producto img { border-radius: 10px; object-fit: contain; background: white; }
+.compra-producto > div:first-of-type { flex: 1; overflow-wrap: anywhere; }
+.compra-producto span { display: block; font-size: 14px; margin-top: 4px; color: #bbcadd; }
+.compra-cantidad { gap: 0; background: #0a1320; border: 1px solid #334257; border-radius: 11px; }
+.compra-cantidad button { font-size: 21px; }
+.compra-cantidad output { min-width: 24px; text-align: center; font-weight: 600; }
+.compra-local {
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 12px;
+  background: #152d31;
+  border: 1px solid #26514a;
+  margin-bottom: 18px;
+}
+.compra-local svg, .compra-local span { color: #6de5b3; }
+.compra-local span { font-size: 13px; margin-left: 5px; white-space: nowrap; }
+.compra-local p { font-size: 14px; color: #cfdfdf; margin-top: 2px; }
+.compra legend { font-size: 17px; font-weight: 700; }
+.compra fieldset { min-width: 0; }
+.compra label { display: block; font-size: 14px; color: #d6dfef; margin-top: 10px; }
+.compra input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  background: #0a1320;
+  border: 1px solid #3b4e69;
+  color: inherit;
+  padding: 9px 12px;
+  min-height: 42px;
+  font: inherit;
+  font-size: 16px;
+  border-radius: 9px;
+}
+.compra-total { margin: 20px 0 14px; font-size: 17px; flex-wrap: wrap; }
+.compra-total strong { font-size: 21px; font-variant-numeric: tabular-nums; }
+.compra .compra-accion {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 700;
+  background: #39df96;
+  color: #062018;
+}
+.compra .compra-accion:not(:disabled):hover { background: #60edaf; }
+.compra .compra-accion:disabled { background: #253344; color: #d5e3f9; }
+.compra [role=alert], .compra [role=status] { color: #ffda98; margin-bottom: 14px; }
+.compra .compra-nota { font-size: 13px; color: #b7c6da; text-align: center; margin-top: 10px; }
+.compra-recibo p { color: #c4d0e4; margin-bottom: 16px; }
+.compra-recibo p:first-of-type { color: #ffda98; font-weight: 600; margin-bottom: 4px; }
+.compra-prueba {
+  border-left: 3px solid #ffca74;
+  color: #ffda98;
+  background: #352c23;
+  border-radius: 5px 10px 10px 5px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.compra-prueba p { margin-top: 2px; }
+.compra .compra-mp:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 8px;
+  height: auto;
+  min-height: 50px;
+  background: #68c9ff;
+  color: #082244;
+}
+.compra .compra-mp:not(:disabled):hover { background: #9adfff; }
+.compra-mp strong {
+  background: #ffda98;
+  color: #472808;
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.compra .compra-mp:not([hidden]) + [data-done] { background: transparent; color: #d6dfef; margin-top: 6px; }
+.compra .compra-mp:not([hidden]) + [data-done]:not(:disabled):hover { background: #ffffff14; }
+@media (max-width: 480px), (max-height: 740px) {
+  .compra { padding: 16px; border-radius: 16px; }
+  .compra h2 { font-size: 22px; }
+  .compra-producto { margin: 12px 0; gap: 8px; }
+  .compra-producto img { width: 48px; height: 48px; }
+  .compra-local { padding: 10px; gap: 8px; margin-bottom: 12px; }
+  .compra label { margin-top: 7px; }
+  .compra-total { margin: 14px 0 10px; }
+  .compra-total strong { font-size: 18px; }
+}
+@media (max-width: 420px) {
+  .compra-producto { display: grid; grid-template-columns: auto 1fr; }
+  .compra-cantidad { grid-column: 2; justify-self: start; }
+}

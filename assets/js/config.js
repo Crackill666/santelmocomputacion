@@ -3,8 +3,8 @@ window.STORE_CONFIG = {
   storeName: "San Telmo Computacion",
   // Solo disponibilidad. Gestión conserva las cantidades exactas.
   syncStock: true,
-  // Se puede consultar el stock sin aceptar pedidos ni pagos.
-  onlineCheckout: false,
+  // Compra con Mercado Pago y retiro personal. WhatsApp sigue disponible.
+  onlineCheckout: true,
   // Numero WhatsApp en formato internacional sin "+".
   whatsappNumber: "5491132604538",
   whatsappDefaultText: "Hola, te escribo desde la web de Santelmo Computación. Quisiera hacer una consulta.",

@@ -9,11 +9,12 @@
   };
 
   function fmtARS(n){
+    if(n == null || !Number.isFinite(Number(n))) return "$ARS —";
     try{
       const num = new Intl.NumberFormat("es-AR", { minimumFractionDigits:2, maximumFractionDigits:2 }).format(Number(n||0));
       return `$ARS ${num}`;
     }catch(e){
-      return `$ARS ${Math.round(Number(n||0))}`;
+      return "$ARS " + Number(n).toFixed(2).replace(".", ",");
     }
   }
 
@@ -43,6 +44,18 @@
     });
   }
 
+  // Aplicar los mismos límites que la cotización del pedido en Gestión.
+  function current(timestamp){
+    const age = Date.now() - timestamp;
+    return Number.isFinite(timestamp) && age >= -3600000 && age <= 7 * 86400000;
+  }
+
+  function cents(value){
+    if(!["number","string"].includes(typeof value) || !/^\d+(?:\.\d{1,2}0*)?$/.test(String(value))) return 0;
+    const result = Math.round(Number(value) * 100);
+    return Number.isSafeInteger(result) && result > 0 ? result : 0;
+  }
+
   async function fetchRate(){
     // MonedAPI: cotizacion de billetes del Banco Nacion, lado vendedor.
     const url = "https://monedapi.ar/api/v2/usd/bna";
@@ -52,9 +65,9 @@
       const res = await fetch(url, { cache: "no-store", signal: controller.signal });
       if(!res.ok) throw new Error("HTTP " + res.status);
       const json = await res.json();
-      const rate = Number(json.sell);
+      const rate = cents(json.sell) / 100;
       const updatedAt = Date.parse(json.lastScrapedAt || json.updatedAt);
-      if(json.currency !== "USD" || json.origin !== "BNA" || !Number.isFinite(rate) || rate <= 0 || !Number.isFinite(updatedAt)){
+      if(json.currency !== "USD" || json.origin !== "BNA" || !rate || !current(updatedAt)){
         throw new Error("Cotizacion Banco Nacion invalida");
       }
       STATE.rate = rate;
@@ -64,7 +77,7 @@
       return rate;
     }catch(err){
       STATE.error = String(err && err.message ? err.message : err);
-      // keep previous rate if any; UI will decide what to show
+      if(!current(STATE.updatedAt)) STATE.rate = STATE.updatedAt = null;
       notify();
       return null;
     }finally{
@@ -86,8 +99,10 @@
   }
 
   function usdToArs(usd){
-    if(!STATE.rate || !Number.isFinite(usd)) return null;
-    return usd * STATE.rate;
+    if(!STATE.rate || !current(STATE.updatedAt) || !Number.isFinite(usd)) return null;
+    // Igual que al confirmar el pedido, redondear el precio unitario en centavos.
+    const amount = cents(usd) * cents(STATE.rate);
+    return Number.isSafeInteger(amount) && amount >= 50 ? Math.round(amount / 100) / 100 : null;
   }
 
   function getState(){
