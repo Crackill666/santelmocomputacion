@@ -1,0 +1,43 @@
+#detail{width:min(910px,94vw);margin:auto;padding:0;background:white;color:#15161b;border-radius:26px;box-shadow:0 24px 96px #0006;overflow:auto;scrollbar-width:thin;scrollbar-color:#a2a2ae55 transparent}
+#detail::backdrop{background:#0d101c85;backdrop-filter:blur(9px)}
+#detail .close{position:sticky;float:right;top:16px;right:16px;z-index:3;margin:16px 16px -54px -54px;background:#fff;box-shadow:0 2px 12px #24233315;border:1px solid #14161c14}
+#detail .close:hover,#detail .arrow:hover,#zoom:hover{background:#e5e5eb}
+.product-view{display:grid;grid-template-columns:51% 49%;width:100%;isolation:isolate}
+.gallery{position:relative;min-width:0;background:radial-gradient(ellipse at 55% 46%,#fff 16%,#f5f6f8 62%,#ebecf0);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:65px 0 26px}
+.photo-tools{position:absolute;top:16px;left:20px;display:flex;align-items:center;gap:10px}
+#counter{font-size:13px;font-weight:600;letter-spacing:.04em;color:#535560;font-variant-numeric:tabular-nums}
+#zoom,#detail .arrow{width:36px;height:36px;border:1px solid #14161c0a;background:white;box-shadow:0 2px 9px #14161c0d;border-radius:50%}
+#zoom svg,#detail .arrow svg{width:18px}
+.picture{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:clamp(240px,42vh,402px);cursor:zoom-in;touch-action:pan-y}
+.picture img{height:100%;width:79%;object-fit:contain;mix-blend-mode:multiply;user-select:none}
+#detail .arrow{position:absolute;top:calc(50% - 18px);transform:none;color:#292a33}
+#detail .prev{left:12px}#detail .next{right:12px}
+.thumbs{position:relative;display:flex;gap:10px;max-width:96%;overflow:auto;padding:5px;margin-top:28px}
+.thumbs:empty{display:none}
+.thumbs button{flex:none;width:60px;height:60px;padding:5px;background:white;border:1px solid #dddee3;border-radius:13px}
+.thumbs button[aria-pressed=true]{border:2px solid #dc1d30;padding:4px}
+.thumbs img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.spec{padding:44px 34px 26px;align-self:center;min-width:0}
+.department{color:#b61426;display:flex;gap:9px;align-items:center;text-transform:uppercase;font-size:12px;letter-spacing:.115em;font-weight:700}
+.spec h2{font-size:clamp(25px,2.4vw,32px);line-height:1.12;letter-spacing:-.035em;margin:14px 0 18px;text-wrap:balance;overflow-wrap:anywhere}
+.amount{font-size:34px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.1}
+.amount small{font-size:18px;letter-spacing:-.025em}
+.reference{color:#656571;font-size:13px;margin-top:5px}
+.spec details{border-top:1px solid #e6e6ec;border-bottom:1px solid #e6e6ec;margin:21px 0;color:#565866;font-size:14px;line-height:1.52}
+.spec summary{list-style:none;cursor:pointer;padding:13px 0;font-weight:600;color:#20212a}
+.spec summary::after{content:"+";float:right;font-size:19px;line-height:1}
+.spec details[open] summary::after{content:"−"}
+.spec details p,.spec details ul{margin:0 0 16px;overflow-wrap:anywhere}.spec details ul{padding-left:18px}
+.store{margin:20px 0 24px;display:flex;gap:12px;font-size:13px;line-height:1.55;color:#545461}
+.store strong,.store span{display:block}.store strong{font-size:15px;color:#191a1e}.store svg{margin-top:2px;color:#282938}
+.actions{display:flex;flex-direction:column;gap:9px}.spec .link svg{width:16px}.local{text-align:center;font-size:12px}
+#detail.zoom .product-view{display:block}#detail.zoom .spec{display:none}#detail.zoom .picture{height:calc(100dvh - 235px);cursor:zoom-out}#detail.zoom .picture img{width:88%}
+@media(max-width:740px){
+ #detail{max-height:94dvh;width:min(490px,95vw);border-radius:21px}
+ .product-view{display:block}.gallery{padding:52px 0 11px}.picture{height:clamp(135px,21dvh,212px)}
+ .thumbs{margin-top:9px;gap:8px}.thumbs button{height:46px;width:46px}
+ .spec{padding:20px 22px}.spec h2{margin:9px 0 12px;font-size:23px}.amount{font-size:27px}
+ .store{margin:14px 0}.spec details{margin:14px 0}.spec summary{padding:10px 0}
+ #detail.zoom .picture img{width:83%}.photo-tools{top:10px}
+ #detail .close{top:10px;right:10px;margin-top:10px}
+}

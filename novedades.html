@@ -1,80 +1,111 @@
-﻿<!doctype html>
-<html lang="es">
+<!doctype html>
+<html lang="es-AR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Novedades - Santelmo Computacion</title>
-  <meta name="theme-color" content="#0b0f17" />
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261118-nav-legible" />
-  <link rel="stylesheet" href="./assets/css/compra.css?v=20261213-compra1" />
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1980377969521010');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1980377969521010&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<title>Santelmocomputacion · Tienda</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tienda.css">
+<link rel="stylesheet" href="portadas.css">
+<link rel="stylesheet" href="pedido.css">
+<script src="/origen-stc.js"></script>
+<script defer src="tienda.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-row topbar-row1">
-        <a class="brand" href="./index.html" aria-label="Inicio">
-          <img class="brand-logo" src="./assets/img/logo.png?v=20260501-logo1" alt="Santelmo Computacion" />
-        </a>
-      </div>
-      <div class="topbar-row topbar-row2">
-        <nav class="nav" aria-label="Navegacion">
-          <a href="./index.html">Inicio</a>
-          <a href="./catalogo.html">Catalogo</a>
-          <a class="active nav-featured" href="./novedades.html">Novedades <span class="nav-badge-new">Nuevo</span></a>
-          <a href="./guias-tech.html">Guias Tech</a>
-          <a href="./contacto.html">Contacto</a>
-        </nav>
-        <div class="topbar-status">
-          <div class="rate-pill" aria-label="Tipo de cambio"><div class="value" data-rate-value>Dólar BNA: —</div></div>
-        </div>
-      </div>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="7.5"/><path d="m16 16 6 6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.6v8.6H2zm11.4 0H22v8.6h-8.6zM2 13.4h8.6V22H2zm11.4 0H22V22h-8.6z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4 17.2a9.8 9.8 0 1 1 3 3l-4.4 1.3Z"/><path stroke="none" fill="currentColor" d="M8 6.5q-3 2.4.4 6.6t7.9 4.1q2-.4 2-2.7l-3-1.5q-.6-.25-1.2.6l-.8.9a10 10 0 0 1-4-3.6l1-1.3q.3-.45-.8-3Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 23S3 13 3 9a9 9 0 1 1 18 0c0 4-9 14-9 14m0-18a4 4 0 1 0 0 8 4 4 0 1 0 0-8"/></symbol>
+  <symbol id="mp" viewBox="0 0 32 24"><ellipse cx="16" cy="12" rx="15" ry="9.8"/><path d="M2 9q5 2 8 0l4-2q3-1 6 1l4 2 6-1m-17-1-3 3q1 2 4 0l2-1 7 5q1 2-2 2l-4-3m3 3q0 2-2 1l-3-2m2 2q-2 2-4 0l-5-4-6-2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header>
+  <div class="bar wrap">
+    <a class="logo" href="/" aria-label="Santelmocomputacion, inicio"><img src="showroom/logo.png" alt="Santelmocomputacion"></a>
+    <form role="search" id="form"><button aria-label="Buscar"><svg><use href="#search"/></svg></button><input id="query" type="search" maxlength="90" placeholder="¿Qué estás buscando?" aria-label="Buscar productos" autocomplete="off"></form>
+    <nav><a href="#catalogo"><svg><use href="#grid"/></svg>Catálogo</a><a id="contact" target="_blank" rel="noopener noreferrer"><svg class="green"><use href="#wa"/></svg>Consultas</a></nav>
+  </div>
+</header>
+<div class="services"><a href="#retiro"><svg><use href="#pin"/></svg>Retiro gratis en San Martín 50, CABA</a><span><svg><use href="#mp"/></svg>Pagá con Mercado Pago</span></div>
+<main class="wrap">
+  <nav aria-label="Categorías" id="categories"></nav>
+  <section id="campaigns" aria-label="Destacado y recorrido">
+    <a id="hero">
+      <span class="hero-art"></span>
+      <div class="copy"><h1>Skullcandy Riff</h1><p>Gray Miami</p><strong id="heroPrice"></strong><span>Comprar ahora</span></div>
+    </a>
+    <a id="tour" href="/showroom/" aria-label="Recorrer showroom 360°"><span class="scene"></span></a>
+  </section>
+  <section id="list">
+    <div class="title"><h2 id="heading" aria-live="polite">Productos destacados</h2><a id="more" href="#catalogo">Ver catálogo <svg><use href="#arrow"/></svg></a></div>
+    <div id="tools" hidden><a href="#inicio">Volver al inicio</a><a id="all" href="#catalogo">Todos</a><select aria-label="Ordenar productos" id="sort"><option value="">Ordenar por</option><option value="up">Menor precio</option><option value="down">Mayor precio</option><option value="name">Nombre</option></select></div>
+    <div id="cards"></div>
+  </section>
+  <noscript>Activá JavaScript para consultar los productos de la tienda.</noscript>
+</main>
+<footer class="wrap" id="retiro">
+ <div><b>Retiro personal sin cargo</b><p>San Martín 50, piso 8, oficina 166, CABA</p><p>Lunes a viernes de 10 a 17 h, sin cita previa.</p></div>
+ <div><a href="/showroom/">Showroom 360°</a><a href="#catalogo">Catálogo</a><a href="#novedades">Novedades</a><a href="/guias-tech">Guías Tech</a><a href="/contacto">Contacto</a><a href="#inicio">Ir al inicio ↑</a></div>
+ <small><span data-estado-precios>Precios en pesos</span> · Portadas ilustrativas, fotos en cada ficha</small>
+</footer>
+<dialog id="detail" aria-labelledby="pname"></dialog>
+<template id="pedido">
+ <form class="pedido" method="dialog" autocomplete="off" novalidate>
+  <div class="pedido-cabecera">
+   <button type="button" data-volver aria-label="Volver al producto"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <h2 id="titulo-pedido" tabindex="-1">Tu pedido</h2>
+   <span>Compra online</span>
+  </div>
+  <section class="pedido-producto">
+   <div data-portada></div>
+   <div><h3 data-producto></h3><p data-unitario></p></div>
+   <div class="pedido-fila">
+    <span>Cantidad<small data-limite></small></span>
+    <div class="cantidad" role="group" aria-label="Cantidad">
+     <button type="button" aria-label="Restar una unidad" data-restar>−</button>
+     <output aria-label="Unidades">1</output>
+     <button type="button" aria-label="Sumar una unidad" data-sumar>+</button>
     </div>
-  </header>
-  <script src="./assets/js/navigation.js?v=20261118-nav-legible" defer></script>
-
-  <main class="container">
-    <h1 class="page-title">Novedades</h1>
-    <aside class="retiro-info" data-pickup-info aria-label="Retiro en el local">
-      <strong>Solo retiro personal sin cargo</strong>
-      <span data-address></span>
-      <span data-hours></span>
-      <a href="./contacto.html" target="_blank" rel="noopener noreferrer">Ver mapa</a>
-    </aside>
-    <section class="grid" data-novedades-list aria-label="Productos destacados en novedades"></section>
-  </main>
-
-  <a class="fab" href="javascript:void(0)" role="button" aria-label="WhatsApp" data-fab-whatsapp>
-    <span class="dot"></span>
-    <span class="txt">
-      <span class="t">WhatsApp</span>
-      <span class="s">Consultas</span>
-    </span>
-  </a>
-
-  <script src="./assets/js/config.js?v=20261213-compra1"></script>
-  <script src="./assets/js/utils.js?v=20261118-whatsapp-web"></script>
-  <script src="./assets/js/currency.js?v=20261213-compra1"></script>
-  <script src="./assets/js/data.js?v=20261212-stock1"></script>
-  <script src="./assets/js/ui-modal.js"></script>
-  <script src="./assets/js/checkout.js?v=20261213-compra1"></script>
-  <script src="./assets/js/novedades.js?v=20261212-stock1"></script>
-</body>
-</html>
-
+   </div>
+  </section>
+  <section class="pedido-datos">
+   <h3>Tus datos</h3>
+   <div data-campos>
+    <label>Nombre y apellido
+     <input name="customer" required maxlength="120" placeholder="Ej. Lucía Pérez" aria-describedby="error-customer">
+     <small id="error-customer" aria-live="polite"></small>
+    </label>
+    <label>Correo electrónico
+     <input name="email" type="email" required maxlength="254" spellcheck="false" placeholder="nombre@ejemplo.com" aria-describedby="error-email">
+     <small id="error-email" aria-live="polite"></small>
+    </label>
+    <label>Teléfono con código de área
+     <input name="phone" type="tel" required maxlength="40" placeholder="Ej. 11 1234 5678" aria-describedby="error-phone">
+     <small id="error-phone" aria-live="polite"></small>
+    </label>
+   </div>
+   <div data-resumen hidden>
+    <p data-nombre></p><p data-correo></p><p data-telefono></p>
+    <button type="button" data-editar>Editar datos</button>
+   </div>
+  </section>
+  <section class="pedido-retiro">
+   <svg aria-hidden="true"><use href="#pin"/></svg>
+   <div><b>Retiro personal</b> <span>Sin cargo</span>
+    <p>San Martín 50, piso 8, oficina 166, CABA</p>
+    <p>Lunes a viernes de 10 a 17 h, sin cita previa.</p>
+   </div>
+  </section>
+  <div class="pedido-cierre">
+   <div class="pedido-medio"><svg aria-hidden="true"><use href="#mp"/></svg>Mercado Pago</div>
+   <div class="pedido-fila"><b>Total en pesos</b><strong aria-live="polite" data-total></strong></div>
+   <p role="alert" hidden></p>
+   <button type="submit" class="act"><span>Revisar pedido</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <p class="pedido-nota">Te enviaremos la confirmación por correo cuando se acredite el pago.</p>
+  </div>
+ </form>
+</template>
+</body></html>

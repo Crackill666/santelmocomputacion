@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161619">
+<title>STC · Showroom 360°</title>
+<link rel="stylesheet" href="../portadas.css"><link rel="stylesheet" href="./stc.css"><link rel="stylesheet" href="./ficha.css"><link rel="stylesheet" href="./estante.css"><link rel="icon" href="data:,">
+</head>
+<body data-navidad="no">
+<main id="stage" aria-label="Showroom virtual de Santelmo Computación">
+<canvas id="world" aria-label="Arrastrá para mirar. Tocá el piso para avanzar o usá las flechas del teclado."></canvas>
+<div id="markers"></div>
+<div id="tip" hidden></div>
+<button id="feature" class="glass" hidden><i data-icon="rotate"></i><strong>Riff Gray Miami</strong><span>Ver ficha</span></button>
+<div id="loading"><img src="logo.png" alt="Santelmo Computación"><span>Preparando el showroom…</span></div>
+</main>
+<header>
+<a href="/" class="glass return">← Tienda</a>
+<button class="glass" id="list" aria-label="Catálogo"><i data-icon="grid"></i><b>Catálogo</b></button>
+<button class="glass round" id="home" aria-label="Volver a la entrada" title="Volver a la entrada (Inicio)"><i data-icon="home"></i></button>
+<button class="glass" id="plaza" aria-label="Ver Plaza de Mayo" title="Ver Plaza de Mayo"><i data-icon="plaza"></i><span>Plaza de Mayo</span></button>
+<div class="space"></div>
+<button class="glass" id="search" aria-label="Buscar productos"><i data-icon="search"></i><span>Buscar productos</span><kbd>/</kbd></button>
+<button class="glass round" id="help" aria-label="Cómo moverte" title="Cómo moverte"><i data-icon="info"></i></button>
+<button class="glass round" id="full" aria-label="Pantalla completa" title="Pantalla completa"><i data-icon="expand"></i></button>
+</header>
+<div id="way" hidden><button id="zoneList" class="glass"></button><button class="glass" id="zoomShelf"></button></div>
+<footer>
+<div id="shelfPager" class="glass" hidden>
+<button id="prevItem" aria-label="Producto anterior"><i data-icon="left"></i></button>
+<button id="activeItem" aria-live="polite"></button>
+<button id="nextItem" aria-label="Producto siguiente"><i data-icon="right"></i></button>
+</div>
+<div id="hint" class="glass"><i data-icon="drag"></i><span>Arrastrá para mirar <em>·</em> Tocá el piso para avanzar</span></div>
+<nav id="dock" class="glass" aria-label="Recorrer por tipo de producto"></nav>
+</footer>
+<dialog id="panel" aria-label="Catálogo"></dialog>
+<dialog id="detail" aria-label="Producto"></dialog>
+<dialog id="guide" aria-label="Ayuda"></dialog>
+<script src="/origen-stc.js"></script>
+<script src="./stc.js"></script>
+</body></html>

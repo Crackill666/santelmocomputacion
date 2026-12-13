@@ -43,7 +43,7 @@
     {
       "name": "Skullcandy Method Active",
       "stock": 5,
-      "price_usd": 59.0,
+      "price_usd": 59,
       "images": [
         "/assets/products/Skullcandy Method Active/1.jpg",
         "/assets/products/Skullcandy Method Active/2.jpg",
@@ -71,7 +71,7 @@
     {
       "name": "Skullcandy Jib + Active IPx4",
       "stock": 5,
-      "price_usd": 31.67,
+      "price_usd": 31.68,
       "images": [
         "/assets/products/Skullcandy Jib + Active IPx4/1.jpg",
         "/assets/products/Skullcandy Jib + Active IPx4/2.jpg",
@@ -139,20 +139,6 @@
       "description": "Auricular Bluetooth + Traductor de idiomas. Distancia: 10m. Touch. Carga en 1.5hrs. Uso de música hasta 6hrs."
     },
     {
-      "name": "Pendrive Lexar S80 64GB",
-      "stock": 9,
-      "price_usd": 11.64,
-      "images": [
-        "/assets/products/Pendrive Lexar S80 64GB/1.jpg",
-        "/assets/products/Pendrive Lexar S80 64GB/2.jpg",
-        "/assets/products/Pendrive Lexar S80 64GB/3.jpg"
-      ],
-      "folder": "/assets/products/Pendrive Lexar S80 64GB/",
-      "category": "Almacenamiento",
-      "id": "pendrive-lexar-s80-64gb",
-      "description": "Pendrive Lexar S80 JumpDri ve 64Gb USB 3.1 Lectura hasta 150 MB/s"
-    },
-    {
       "name": "Pendrive Lexar S80 128GB",
       "stock": 5,
       "price_usd": 22.6,
@@ -169,7 +155,7 @@
     {
       "name": "Pendrive Lexar S60 64GB",
       "stock": 7,
-      "price_usd": 9.36,
+      "price_usd": 9.35,
       "images": [
         "/assets/products/Pendrive Lexar S60 64GB/1.jpg",
         "/assets/products/Pendrive Lexar S60 64GB/2.jpg",
@@ -183,7 +169,7 @@
     {
       "name": "Pendrive Sandisk Cruzer Blade 64GB",
       "stock": 2,
-      "price_usd": 11.35,
+      "price_usd": 12.58,
       "images": [
         "/assets/products/Pendrive Sandisk Cruzer Blade 64GB/CruzerBlade_a.png",
         "/assets/products/Pendrive Sandisk Cruzer Blade 64GB/CruzerBlade_b.jpg",
@@ -197,7 +183,7 @@
     {
       "name": "Pendrive Lexar V40 64GB",
       "stock": 2,
-      "price_usd": 12.6,
+      "price_usd": 11.33,
       "images": [
         "/assets/products/Pendrive Lexar V40 64gb/lexar V40_a.png",
         "/assets/products/Pendrive Lexar V40 64gb/lexar V40_b.jpg",
@@ -321,7 +307,7 @@
       "description": "Mouse TRAGUS Mini Blue Trace Modelo: Amus75US Sensor Optico Con cable Adaptado a tus movimientos Este mouse es ideal para las personas que se movilizan constantemente para trabajar, ya que su diseño permite transportarlo"
     },
     {
-      "name": "Mouse Targus W839",
+      "name": "Mouse Targus MTG W839",
       "stock": 1,
       "price_usd": 5.85,
       "images": [
@@ -337,7 +323,7 @@
     {
       "name": "Alpinestar Remera - Linea Combo Tee (talle M)",
       "stock": 2,
-      "price_usd": 13.0,
+      "price_usd": 13,
       "images": [
         "/assets/products/Alpinestar Remera - Linea Combo Tee (talle M)/1.jpg",
         "/assets/products/Alpinestar Remera - Linea Combo Tee (talle M)/2.jpg",
@@ -351,7 +337,7 @@
     {
       "name": "Gopro Bolsa de soportes diversos",
       "stock": 4,
-      "price_usd": 26.0,
+      "price_usd": 26,
       "images": [
         "/assets/products/Gopro Bolsa de soportes diversos/1.jpg",
         "/assets/products/Gopro Bolsa de soportes diversos/2.jpg",
@@ -421,7 +407,7 @@
     {
       "name": "Aspiradora Solpadora Aire Portatil Hogar Auto",
       "stock": 1,
-      "price_usd": 55.5,
+      "price_usd": 55.38,
       "images": [
         "/assets/products/Aspiradora Solpadora Aire Portatil Hogar Auto/1.jpg",
         "/assets/products/Aspiradora Solpadora Aire Portatil Hogar Auto/2.jpg",
@@ -603,7 +589,7 @@
     {
       "name": "Smartwatch Inteligente H59",
       "stock": 1,
-      "price_usd": 38.0,
+      "price_usd": 37.99,
       "images": [
         "/assets/products/Smartwatch Inteligente H59/1.JPG",
         "/assets/products/Smartwatch Inteligente H59/2.jpg",
@@ -617,7 +603,7 @@
     {
       "name": "Smartwatch Tank M1",
       "stock": 1,
-      "price_usd": 58.5,
+      "price_usd": 58.44,
       "images": [
         "/assets/products/Smartwatch Tank M1/1.JPG",
         "/assets/products/Smartwatch Tank M1/2.JPG",
@@ -631,7 +617,7 @@
     {
       "name": "Mochila Targus Intellect Advanced 15.6",
       "stock": 10,
-      "price_usd": 20.34,
+      "price_usd": 21.85,
       "images": [
         "/assets/products/Mochila Targus Intellect Advanced 15.6/1.jpg",
         "/assets/products/Mochila Targus Intellect Advanced 15.6/2.jpg",
@@ -659,7 +645,7 @@
     {
       "name": "Mochila Targus Sport 15.6",
       "stock": 10,
-      "price_usd": 30.77,
+      "price_usd": 37.23,
       "images": [
         "/assets/products/Mochila Targus Sport 15.6/1.jpg",
         "/assets/products/Mochila Targus Sport 15.6/2.jpg",
@@ -673,7 +659,7 @@
     {
       "name": "Mochila Targus Ascend 16\"",
       "stock": 1,
-      "price_usd": 26,
+      "price_usd": 31.46,
       "images": [
         "/assets/products/Mochila Targus Ascend/1.jpg",
         "/assets/products/Mochila Targus Ascend/2.jpg",
@@ -687,7 +673,7 @@
     {
       "name": "Mochila Targus Geolite Essential 15-16\"",
       "stock": 1,
-      "price_usd": 17,
+      "price_usd": 20.21,
       "images": [
         "/assets/products/Mochila Targus Geolite Essential/2.JPG",
         "/assets/products/Mochila Targus Geolite Essential/1.jpg",
@@ -701,7 +687,7 @@
     {
       "name": "Mochila Targus Geolite Advanced EcoSmart 16\"",
       "stock": 1,
-      "price_usd": 31,
+      "price_usd": 37.01,
       "images": [
         "/assets/products/Mochila Targus Geolite Advanced EcoSmart/3.JPG",
         "/assets/products/Mochila Targus Geolite Advanced EcoSmart/1.jpg",
@@ -715,7 +701,7 @@
     {
       "name": "Teclado Inalambrico Targus Plegable Negro",
       "stock": 1,
-      "price_usd": 23,
+      "price_usd": 22.65,
       "images": [
         "/assets/products/Teclado Bluetooth/1.jpg",
         "/assets/products/Teclado Bluetooth/2.jpg",
@@ -729,7 +715,7 @@
     {
       "name": "Mochila Targus City 16\" Negro",
       "stock": 1,
-      "price_usd": 17,
+      "price_usd": 19.9,
       "images": [
         "/assets/products/Mochila Targus City/1.jpg",
         "/assets/products/Mochila Targus City/3.jpg",
@@ -743,7 +729,7 @@
     {
       "name": "Mochila Targus Classic Negra 16\"",
       "stock": 3,
-      "price_usd": 39.40,
+      "price_usd": 39.33,
       "images": [
         "/assets/products/mochila-targus-classic-negra-16/classicA.jpg",
         "/assets/products/mochila-targus-classic-negra-16/classicB.jpg",
@@ -757,7 +743,7 @@
     {
       "name": "Mouse Logitech M170 Negro",
       "stock": 4,
-      "price_usd": 9.0,
+      "price_usd": 9,
       "images": [
         "/assets/products/mouse-logitech-m170-negro/1.jpg",
         "/assets/products/mouse-logitech-m170-negro/2.jpg",
@@ -769,7 +755,7 @@
       "description": "Mouse Logitech M170 Negro."
     },
     {
-      "name": "Teclado Logitech K250 Inalambrico Negro",
+      "name": "Teclado Logitech K250 Bluetooth Negro",
       "stock": 2,
       "price_usd": 19.37,
       "images": [
@@ -799,7 +785,7 @@
     {
       "name": "Mochila Targus Terra EcoSmart 15-16\"",
       "stock": 1,
-      "price_usd": 29,
+      "price_usd": 34.08,
       "images": [
         "/assets/products/Mochila Targus Terra EcoSmart/1.jpg",
         "/assets/products/Mochila Targus Terra EcoSmart/2.jpg",
@@ -813,7 +799,7 @@
     {
       "name": "Mochila Targus Avila 15-16\"",
       "stock": 1,
-      "price_usd": 58,
+      "price_usd": 57.19,
       "images": [
         "/assets/products/Mochila Targus Avila/1.jpg",
         "/assets/products/Mochila Targus Avila/2.jpg",
