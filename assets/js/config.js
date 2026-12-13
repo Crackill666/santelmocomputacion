@@ -1,4 +1,4 @@
-﻿// Configuracion rapida (editar cuando haga falta).
+// Configuracion rapida (editar cuando haga falta).
 window.STORE_CONFIG = {
   storeName: "San Telmo Computacion",
   // Solo disponibilidad. Gestión conserva las cantidades exactas.
@@ -6,7 +6,7 @@ window.STORE_CONFIG = {
   // Compra con Mercado Pago y retiro personal. WhatsApp sigue disponible.
   onlineCheckout: true,
   // Numero WhatsApp en formato internacional sin "+".
-  whatsappNumber: "5491132604541",
+  whatsappNumber: "5491132604538",
   whatsappDefaultText: "Hola, te escribo desde la web de Santelmo Computación. Quisiera hacer una consulta.",
   address: "San Martín 50, piso 8, oficina 166, CABA",
   phone: "+54 11 3260-4541",
@@ -19,7 +19,7 @@ window.STORE_CONFIG = {
     address: "San Martín 50, piso 8, oficina 166",
     locality: "Ciudad Autónoma de Buenos Aires",
     hours: "Lunes a viernes de 10 a 17 h, sin cita previa",
-    whatsappNumber: "5491132604541",
+    whatsappNumber: "5491132604538",
   },
 
   // Opcional: URL base del backend API (ej: "http://localhost:3000").
