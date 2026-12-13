@@ -60,7 +60,8 @@ select{margin-left:auto;border:1px solid var(--line);padding:.5em;border-radius:
 .empty{grid-column:1/-1;background:#f6f6f7;border-radius:16px;text-align:center;padding:50px 20px;line-height:1.7}
 .empty a{display:block;color:var(--red);font-weight:bold;margin-top:12px}
 footer{padding:2em var(--gap);display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);line-height:1.55;font-size:15px}
-footer>div+div{gap:1.6em;font-weight:600}
+footer>div+div{gap:1em 1.6em;font-weight:600;flex-wrap:wrap}
+@media(max-width:1050px){footer{display:block}footer>div+div{margin:18px 0}}
 footer small{grid-column:1/-1;margin-top:1.2em;color:#666}
 dialog{border:0;max-width:calc(100% - 24px);width:865px;max-height:91dvh;border-radius:22px;padding:0;color:inherit;box-shadow:0 24px 70px #0003}
 dialog::backdrop{background:#08090dd1;backdrop-filter:blur(4px)}

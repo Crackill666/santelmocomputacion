@@ -1,0 +1,100 @@
+.seccion{--espacio:clamp(20px,2.1vw,35px);padding:clamp(20px,2.5vw,40px) 3% clamp(42px,5vw,90px);max-width:1460px}
+.ruta{display:flex;align-items:center;gap:12px;color:#575963;font-size:15px;margin-bottom:clamp(18px,2vw,28px)}
+.ruta a{color:#14141a;font-weight:bold}
+.ruta a:hover{text-decoration:underline}
+.seccion h1{font-size:clamp(38px,4.1vw,64px);letter-spacing:-.055em;text-wrap:balance}
+.seccion h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.04em;line-height:1.12;text-wrap:pretty}
+.bajada,.resumen p,.texto p,.texto li,.datos p{color:#464951;line-height:1.52;font-size:clamp(16px,1.28vw,20px)}
+.bajada{margin:10px 0 0;font-size:clamp(17px,1.48vw,22px)}
+.lecturas,.columnas,.articulo{display:grid;gap:var(--gap);margin-top:var(--espacio)}
+.lecturas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lectura,.local-stc,.canales,.articulo aside{border:1px solid #d2d3d9;border-radius:20px;overflow:hidden;background:white}
+.lectura{display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.foto-guia{height:clamp(194px,19.5vw,284px);display:grid;place-items:center;background:linear-gradient(140deg,#fafafb,#edeff3);overflow:hidden}
+.foto-guia img,.foto-guia .portada{mix-blend-mode:multiply;transition:transform .25s}
+.foto-guia img{width:100%;height:100%;object-fit:cover;object-position:center top;min-height:0}
+.foto-guia .portada{width:85%;height:83%;background:transparent}
+.lectura:nth-child(2) .portada{filter:drop-shadow(0 9px 8px #16182416)}
+.foto-guia .portada i{background-repeat:no-repeat}
+.resumen{display:flex;flex:1;flex-direction:column;padding:var(--espacio);align-items:flex-start}
+.tema{display:block;font-size:13px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:#c3091b;margin-bottom:12px}
+.resumen p{margin:12px 0 22px}
+.leer,.boton-rojo,.consulta{display:inline-flex;align-items:center;gap:.64em;font-weight:700;letter-spacing:-.02em;font-size:clamp(16px,1.28vw,19px)}
+.leer{color:#d10918;margin-top:auto}
+.leer svg,.canal>svg{transition:transform .2s}
+.boton-rojo,.consulta{background:#df0d1c;border-radius:12px;color:#fff;justify-content:center;padding:14px 20px;min-height:50px;text-align:center}
+.boton-rojo:hover{background:#be0714}
+.consulta{background:#e2f7e9;color:#096433}
+.consulta:hover{background:#cef1db}
+.columnas{grid-template-columns:1fr 1.09fr;align-items:stretch}
+.canales,.datos{padding:var(--espacio)}
+.canales{display:flex;flex-direction:column;min-width:0}
+.canales h2{margin-bottom:10px}
+.canal{display:flex;flex:1;align-items:center;gap:clamp(12px,1.35vw,22px);padding-block:18px;min-width:0}
+.canal+.canal{border-top:1px solid var(--line)}
+.signo{display:grid;place-items:center;flex:none;border-radius:50%;background:#f0f1f4;width:clamp(46px,4.6vw,64px);aspect-ratio:1;font-size:clamp(18px,1.75vw,24px)}
+.wa .signo{background:#ddf7e8;color:#087846}
+.ig .signo{background:#ffedf4;color:#bd205d}
+.canal>svg{margin-left:auto;color:var(--red);font-size:19px;transform:rotate(-40deg)}
+.canal span:nth-child(2){min-width:0}
+.canal small{display:block;color:#585962;font-size:15px;padding-bottom:5px}
+.canal strong{font-size:clamp(17px,1.58vw,25px);letter-spacing:-.035em;overflow-wrap:anywhere}
+.correo strong{font-size:clamp(15px,1.33vw,21px)}
+.local-stc{display:flex;flex-direction:column}
+.recorrido{position:relative;display:block;aspect-ratio:741/317;overflow:hidden;background:#262221}
+.recorrido .scene{background-size:207.28745% 323.02839%;background-position:98.23899% 47.94908%}
+.datos{display:grid;gap:12px;justify-items:start;align-content:center;flex:1}
+.datos p{display:flex;align-items:center;gap:10px;color:#282932}
+.datos p svg{color:#df0d1c}
+.datos a{margin-top:8px}
+.articulo{grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:clamp(26px,5vw,88px);align-items:start}
+.articulo h1{font-size:clamp(34px,3.6vw,58px);margin-bottom:22px}
+.texto h2{margin:1.3em 0 .48em}
+.texto p,.texto li{margin-bottom:.85em;color:#28292f;line-height:1.65}
+.texto ul{padding-left:1.4em}
+.texto li::marker{color:var(--red)}
+.entrada p{color:#4b4c55;font-size:clamp(18px,1.6vw,23px);line-height:1.48}
+.articulo aside{position:sticky;top:24px;align-self:start}
+.articulo aside img{display:block;object-fit:contain;width:100%;max-height:min(46vh,390px)}
+.articulo aside div{display:grid;gap:10px;padding:20px}
+.atras{margin-top:20px}
+.atras svg{transform:rotate(180deg)}
+@media(hover:hover){
+ .lectura:hover{border-color:#a9abb5;box-shadow:0 10px 28px #24253312}
+ .lectura:hover .foto-guia>*,.recorrido:hover .scene{transform:scale(1.04)}
+ .lectura:hover .leer svg{transform:translateX(5px)}
+ .canal:hover strong,.atras:hover{text-decoration:underline;text-underline-offset:4px}
+ .canal:hover>svg{transform:translate(2px,-2px) rotate(-40deg)}
+}
+@media(max-width:950px){
+ .seccion{--espacio:17px}.foto-guia{height:170px}
+ .seccion h2{font-size:22px}.canal{gap:10px}.canal small{font-size:13px}
+ .articulo aside div{padding:12px}.articulo aside a{padding:12px 10px}
+}
+@media(max-width:760px){
+ .seccion{padding-inline:4%;--espacio:20px}
+ .columnas,.lecturas,.articulo{grid-template-columns:minmax(0,1fr);gap:20px}
+ .articulo aside{position:static;width:100%;max-width:480px;justify-self:center}
+ .lectura{display:grid;grid-template-columns:36% 1fr}
+ .foto-guia{height:100%}.foto-guia img{object-fit:contain}
+ .resumen p{margin:8px 0 16px}
+ .datos .boton-rojo{width:100%}.canal>svg{font-size:16px}
+ .articulo h1{font-size:34px}.texto li{margin-bottom:10px}
+}
+@media(max-width:540px){
+ .lectura{display:flex}
+ .foto-guia{height:clamp(165px,49vw,245px)}
+ .foto-guia img{object-fit:cover}
+ .ruta{font-size:14px}
+ .tema{font-size:12px;margin-bottom:9px}
+ .seccion h2{font-size:24px}
+ .signo{width:40px;font-size:16px}
+ .canal{padding-block:16px}.canales{padding:18px 15px 6px}
+ .correo strong{font-size:clamp(13px,3.6vw,17px)}
+ .canal>svg{font-size:14px}
+}
+@media(max-width:380px){
+ .canal>svg{display:none}.seccion{--espacio:16px}
+ .canales{padding-inline:10px}.signo{width:32px;font-size:14px}
+ .canal{gap:7px}.ig strong{font-size:15px}.correo strong{font-size:13px}
+}
