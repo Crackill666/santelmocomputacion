@@ -1,0 +1,31 @@
+.stc-fiestas{
+ --alto:clamp(42px,4.1vw,60px);
+ position:relative;isolation:isolate;display:grid;place-items:center;
+ height:var(--alto);overflow:hidden;color:#fff3ce;
+ background:radial-gradient(ellipse 55% 180% at 50% 115%,#b81728,#840718 65%,#4a030e);
+ box-shadow:inset 0 -1px #f6c37185;
+ font:italic bold clamp(23px,2.25vw,33px)/1 Georgia,'Times New Roman',serif;
+ text-shadow:0 1px 3px #48000c80
+}
+.stc-fiestas::before,.stc-fiestas::after{
+ content:"";position:absolute;inset:0 auto 0 0;z-index:-1;
+ width:calc(50% - 4.15em);background:url(ramas.webp) left center / auto 100% no-repeat;
+ mask-image:linear-gradient(90deg,black 68%,transparent)
+}
+.stc-fiestas::after{left:auto;right:0;transform:scaleX(-1)}
+.stc-fiestas span{display:flex;align-items:center;gap:.66em}
+.stc-fiestas span::before,.stc-fiestas span::after{
+ content:"";width:1em;height:1em;
+ background:radial-gradient(closest-side,#fffbe6 15%,#ffe388 42%,#ffc45a00 100%);
+ clip-path:polygon(50% 0,57% 39%,100% 50%,57% 60%,50% 100%,43% 60%,0% 50%,43% 39%)
+}
+@media(prefers-reduced-motion:no-preference){
+ .stc-fiestas span::before,.stc-fiestas span::after{animation:brillo-stc 3.4s ease-in-out infinite alternate}
+ .stc-fiestas span::after{animation-delay:-3.4s}
+}
+@keyframes brillo-stc{from{opacity:.66;transform:scale(.8)}to{opacity:1;transform:scale(1.1)}}
+@media(max-width:560px){
+ .stc-fiestas{--alto:38px;font-size:clamp(18px,5.6vw,23px)}
+ .stc-fiestas span{gap:.25em}
+ .stc-fiestas::before,.stc-fiestas::after{width:calc(50% - 4.95em)}
+}
