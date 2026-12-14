@@ -851,6 +851,35 @@
       "category": "Mochilas",
       "id": "funda-targus-puffer-azul",
       "description": "Funda Targus Puffer Azul."
+    },
+    {
+      "name": "Cargador de Auto Targus Dual",
+      "stock": 5,
+      "price_usd": 6.5,
+      "images": [
+        "/showroom/fotos/59-0.webp",
+        "/showroom/fotos/59-1.webp",
+        "/showroom/fotos/59-2.webp",
+        "/showroom/fotos/59-3.webp"
+      ],
+      "folder": "/showroom/fotos/",
+      "category": "Accesorios",
+      "id": "cargador-de-auto-targus-dual",
+      "description": "Con sus dos puertos USB-A podés cargar dos dispositivos a la vez desde la toma del auto. Ideal para compartir con tu acompañante."
+    },
+    {
+      "name": "Cargador de Auto Blanco",
+      "stock": 3,
+      "price_usd": 2.6,
+      "images": [
+        "/showroom/fotos/60-0.webp",
+        "/showroom/fotos/60-1.webp",
+        "/showroom/fotos/60-2.webp"
+      ],
+      "folder": "/showroom/fotos/",
+      "category": "Accesorios",
+      "id": "cargador-de-auto-blanco",
+      "description": "Cargador compacto con un puerto USB-A. Conectalo a la toma del auto y usá tu cable USB para cargar el celular durante el viaje."
     }
   ]
 }
