@@ -1,0 +1,31 @@
+/* El cartel de la isla del showroom, con el encuadre adaptado a la cabecera. */
+header:has(> .bar){background:linear-gradient(105deg,#161310 0%,#100f0e 42%,#090a0d 74%)}
+header .bar{height:clamp(70px,5.85vw,96px);gap:2.85%}
+.bar .logo,.marca-carga{position:relative;isolation:isolate;min-width:0;width:34%}
+#loading .marca-carga{width:min(80vw,460px);aspect-ratio:5/1}
+.bar .logo img,#loading .marca-carga img{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;object-position:50% 38%;
+ mask-image:linear-gradient(90deg,transparent,black 3%,black 97.8%,transparent);
+ filter:brightness(1.17) contrast(1.09)
+}
+@media(min-width:731px) and (max-width:930px){header .bar{gap:2%}}
+@media(max-width:730px){
+ header .bar{height:auto;gap:3px 7px}
+ .bar .logo{width:100%;height:clamp(50px,12vw,64px);max-width:346px}
+ .bar .logo img{
+  object-position:50% 37%;
+  mask-image:linear-gradient(90deg,transparent,black 3%,black 97.8%,transparent),linear-gradient(transparent,black 17%,black 82%,transparent);
+  mask-composite:intersect
+ }
+ header .bar nav a{flex-direction:column;gap:2px;font-size:11px}
+ header .bar nav svg{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bar .logo::after,.marca-carga::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 38%,#ffefc23b 50%,transparent 62%) 100% 0/250% 100%;
+  mix-blend-mode:soft-light;animation:reflejo-stc 11s ease-in-out infinite
+ }
+ @keyframes reflejo-stc{0%,15%{background-position:100% 0}65%,100%{background-position:0 0}}
+}
