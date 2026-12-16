@@ -880,6 +880,79 @@
       "category": "Accesorios",
       "id": "cargador-de-auto-blanco",
       "description": "Cargador compacto con un puerto USB-A. Conectalo a la toma del auto y usá tu cable USB para cargar el celular durante el viaje."
+    },
+    {
+      "name": "Funda Targus Chromatic Sleeve Celeste",
+      "stock": 2,
+      "price_usd": 28.93,
+      "images": [
+        "/showroom/fotos/61-0.webp",
+        "/showroom/fotos/61-1.webp",
+        "/showroom/fotos/61-2.webp",
+        "/showroom/fotos/61-3.webp"
+      ],
+      "folder": "/showroom/fotos/",
+      "category": "Mochilas",
+      "id": "funda-targus-chromatic-15-16-celeste",
+      "description": "Interior suave y cierre. Para la mayoría de las notebooks de hasta 15″ y también para MacBook Pro de 16″."
+    },
+    {
+      "name": "Funda Targus Chromatic Sleeve Gris",
+      "stock": 2,
+      "price_usd": 28.93,
+      "images": [
+        "/showroom/fotos/62-0.webp",
+        "/showroom/fotos/62-1.webp",
+        "/showroom/fotos/62-2.webp",
+        "/showroom/fotos/62-3.webp"
+      ],
+      "folder": "/showroom/fotos/",
+      "category": "Mochilas",
+      "id": "funda-targus-chromatic-15-16-gris",
+      "description": "Funda con cierre para llevar la notebook en la mochila. Consultanos las medidas de tu equipo para confirmar si entra."
+    },
+    {
+      "name": "Memoria SanDisk Ultra microSDHC 32 GB Clase 10",
+      "stock": 2,
+      "price_usd": 14.51,
+      "images": [
+        "/showroom/fotos/63-0.webp",
+        "/showroom/fotos/63-1.webp",
+        "/showroom/fotos/63-2.webp"
+      ],
+      "folder": "/showroom/fotos/",
+      "category": "Almacenamiento",
+      "id": "memoria-sandisk-ultra-32gb-clase-10",
+      "description": "Tarjeta microSDHC de 32 GB para guardar fotos y videos. Incluye adaptador SD para usarla en lectores compatibles."
+    },
+    {
+      "name": "Memoria SanDisk Ultra microSDXC 64 GB Clase 10",
+      "stock": 2,
+      "price_usd": 18.67,
+      "images": [
+        "/showroom/fotos/64-0.webp",
+        "/showroom/fotos/64-1.webp",
+        "/showroom/fotos/64-2.webp"
+      ],
+      "folder": "/showroom/fotos/",
+      "category": "Almacenamiento",
+      "id": "memoria-sandisk-ultra-64gb-clase-10",
+      "description": "Tarjeta microSDXC de 64 GB para ampliar el espacio de tu equipo. Incluye adaptador SD para lectores compatibles con SDXC."
+    },
+    {
+      "name": "Pendrive SanDisk Cruzer Glide 3.0 32 GB",
+      "stock": 2,
+      "price_usd": 19.98,
+      "images": [
+        "/showroom/fotos/65-0.webp",
+        "/showroom/fotos/65-1.webp",
+        "/showroom/fotos/65-2.webp",
+        "/showroom/fotos/65-3.webp"
+      ],
+      "folder": "/showroom/fotos/",
+      "category": "Almacenamiento",
+      "id": "pendrive-sandisk-cruzer-glide-3-0-32gb",
+      "description": "Pendrive de 32 GB con conector USB 3.0 retráctil. Deslizalo para guardar el conector sin necesidad de una tapa."
     }
   ]
 }

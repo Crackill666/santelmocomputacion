@@ -28,3 +28,8 @@ h2{margin:0;font-size:25px;line-height:1.12;letter-spacing:-.6px}.finder{border:
 @media(max-height:530px) and (max-width:650px){#way{display:none}}
 @media(max-height:530px){#hint{display:none}header{top:8px}header button,#search,header .round{height:34px}#dock button{padding:4px 0;font-size:11px;gap:1px}#dock svg{width:18px;height:18px}footer{bottom:6px}#feature{height:32px}#feature span{padding:4px 11px}#way{top:7px}#zoneList{padding:8px 12px}}
 @media(max-width:650px){#way{top:65px}.hero{height:26dvh}#full{display:none}}
+#dock button[title="Almacenamiento"]{min-width:118px}
+@media(max-width:750px){
+ #dock button[title="Almacenamiento"]{min-width:0;max-width:none;width:26vw;letter-spacing:-.035em}
+ #dock button{min-width:0}
+}
