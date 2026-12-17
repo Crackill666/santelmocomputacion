@@ -714,7 +714,7 @@
     },
     {
       "name": "Mochila Targus City 16\" Negro",
-      "stock": 1,
+      "stock": 12,
       "price_usd": 19.9,
       "images": [
         "/assets/products/Mochila Targus City/1.jpg",
@@ -783,9 +783,9 @@
       "description": "Teclado Logitech K270 Español Negro. Distribución en español con tecla Ñ."
     },
     {
-      "name": "Mochila Targus Terra EcoSmart 15-16\"",
-      "stock": 1,
-      "price_usd": 34.08,
+      "name": "Mochila Targus Terra EcoSmart 16\"",
+      "stock": 12,
+      "price_usd": 34.09,
       "images": [
         "/assets/products/Mochila Targus Terra EcoSmart/1.jpg",
         "/assets/products/Mochila Targus Terra EcoSmart/2.jpg",
