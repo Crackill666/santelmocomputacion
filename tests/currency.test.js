@@ -6,8 +6,8 @@ const vm = require("node:vm");
 const code = fs.readFileSync(require.resolve("../assets/js/currency.js"), "utf8");
 const quote = {
   currency: "USD", origin: "BNA", buy: 1530, sell: 1580,
-  updatedAt: "2026-11-18T11:05:00-03:00",
-  lastScrapedAt: "2026-11-18T14:55:00-03:00",
+  updatedAt: new Date(Date.now()-4*3600000).toISOString(),
+  lastScrapedAt: new Date().toISOString(),
 };
 
 function setup(responses){
@@ -15,7 +15,7 @@ function setup(responses){
   let refresh;
   const window = {};
   vm.runInNewContext(code, {
-    window, AbortController, setTimeout, clearTimeout,
+    window, Date, AbortController, setTimeout, clearTimeout,
     setInterval(fn){ refresh = fn; return 1; },
     async fetch(url, options){
       calls.push({ url, options });
@@ -57,6 +57,9 @@ test("rechaza cotizaciones invalidas o de otro origen", async()=>{
     {...quote, sell: 0}, {...quote, sell: -1}, {...quote, sell: "invalido"},
     {...quote, origin: "OFICIAL"}, {...quote, currency: "EUR"},
     {...quote, sell: undefined}, {...quote, lastScrapedAt: "invalido"},
+    {...quote, sell: "1420.505"}, {...quote, sell: true},
+    {...quote, lastScrapedAt: new Date(Date.now()-8*86400000).toISOString()},
+    {...quote, lastScrapedAt: new Date(Date.now()+2*3600000).toISOString()},
   ]){
     const app = setup([data]);
     app.currency.startAutoRefresh();
@@ -65,6 +68,19 @@ test("rechaza cotizaciones invalidas o de otro origen", async()=>{
     assert.equal(app.currency.usdToArs(10), null);
     assert.ok(app.currency.getState().error);
   }
+});
+
+test("si la cotización vence durante un corte se deja de mostrar el precio en pesos", async t=>{
+  const app=setup([quote,new Error("Sin red")]);
+  app.currency.startAutoRefresh();
+  await settle();
+  assert.equal(app.currency.getState().rate,1580);
+  const later=Date.now()+8*86400000;
+  t.mock.method(Date,"now",()=>later);
+  await app.refresh();
+  assert.equal(app.currency.getState().rate,null);
+  assert.equal(app.currency.usdToArs(11.35),null);
+  assert.match(app.textEl.textContent,/BNA: —/);
 });
 
 test("una falla inicial no inventa una cotizacion", async()=>{

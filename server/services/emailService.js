@@ -63,7 +63,7 @@ function getPickupShowroom(source){
   return {
     address: normalize(input.address || config.PICKUP_SHOWROOM_ADDRESS) || "-",
     locality: normalize(input.locality || config.PICKUP_SHOWROOM_LOCALITY) || "-",
-    hours: normalize(input.hours || config.PICKUP_SHOWROOM_HOURS) || "A coordinar",
+    hours: config.PICKUP_SHOWROOM_HOURS,
   };
 }
 
@@ -372,12 +372,12 @@ async function sendOrderEmail(order){
   const deliveryContentHtml = isRetailPickup
     ? `
 <div style="background:#0b1220; padding:15px; border-radius:8px; margin-bottom:20px;">
-  <h4 style="margin:0 0 10px 0;">Retiro confirmado</h4>
-  <p style="margin:0 0 10px 0;">Presenta este numero de pedido al retirar.</p>
+  <h4 style="margin:0 0 10px 0;">Retiro personal sin cargo</h4>
+  <p style="margin:0 0 10px 0;">Presentá este número de pedido al retirar.</p>
   <p><strong>ID Pedido:</strong> ${escapeHtml(orderId)}</p>
-  <p><strong>Direccion showroom:</strong> San Martin 50 Piso 8 Oficina 166</p>
-  <p><strong>Localidad:</strong> Ciudad Autonoma de Buenos Aires</p>
-  <p><strong>Horario:</strong> Lunes a Viernes de 10:00 a 18:00</p>
+  <p><strong>Dirección:</strong> ${escapeHtml(config.PICKUP_SHOWROOM_ADDRESS)}</p>
+  <p><strong>Localidad:</strong> ${escapeHtml(config.PICKUP_SHOWROOM_LOCALITY)}</p>
+  <p><strong>Horario:</strong> ${escapeHtml(config.PICKUP_SHOWROOM_HOURS)}</p>
   <p><strong>Telefono:</strong> +54 11 3260-4541</p>
   <p><strong>WhatsApp:</strong> <a href="${escapeHtml(whatsappUrl)}" style="color:#93c5fd; text-decoration:none;">5491132604538</a></p>
   <p><strong>Email:</strong> info@santelmocomputacion.com.ar</p>

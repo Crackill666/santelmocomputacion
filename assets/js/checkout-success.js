@@ -87,10 +87,9 @@
 
   function deliveryLabel(method){
     const raw = String(method || "").toLowerCase();
-    if(raw === "retail_pickup") return "Retiro en local";
-    if(raw === "home_delivery" || raw === "correo_argentino") return "Envio a domicilio";
-    if(!raw) return "-";
-    return "Envio a domicilio";
+    if(raw === "retail_pickup") return "Retiro personal sin cargo";
+    if(raw === "home_delivery" || raw === "correo_argentino") return "Envío a domicilio";
+    return "Por verificar";
   }
 
   function resolveDeliveryType(order){
@@ -145,17 +144,19 @@
     const shipping = Number(order.shippingCost || 0);
     const total = Number(order.total || (order.precio && order.precio.amount) || 0);
     const currency = order.currency || (order.precio && order.precio.currency) || "ARS";
+    const method = String(order.deliveryMethod || order.metodo_entrega || "").toLowerCase();
+    const hasShipping = method === "correo_argentino" || method === "home_delivery";
 
     box.innerHTML = `
       <div><strong>Pedido:</strong> ${order.id_pedido}</div>
       <div><strong>Producto:</strong> ${order.producto && order.producto.nombre ? order.producto.nombre : "-"}</div>
-      <div><strong>Metodo entrega:</strong> ${deliveryLabel(order.deliveryMethod || order.metodo_entrega)}</div>
+      <div><strong>Entrega:</strong> ${deliveryLabel(method)}</div>
       <div><strong>Subtotal:</strong> ${fmtAmount(subtotal, currency)}</div>
-      <div><strong>Shipping:</strong> ${fmtAmount(shipping, currency)}</div>
+      ${hasShipping ? `<div><strong>Envío:</strong> ${fmtAmount(shipping, currency)}</div>` : ""}
       <div><strong>Total:</strong> ${fmtAmount(total, currency)}</div>
       <div><strong>Email:</strong> ${order.customer && order.customer.email ? order.customer.email : "-"}</div>
       <div><strong>Estado de pago:</strong> ${order.estado_pago}</div>
-      <div><strong>Estado de envio:</strong> ${order.estado_envio}</div>
+      ${hasShipping ? `<div><strong>Estado del envío:</strong> ${order.estado_envio}</div>` : ""}
     `;
   }
 
@@ -224,11 +225,10 @@
       : `<div><strong>WhatsApp:</strong> -</div>`;
 
     box.innerHTML = `
-      <div><strong>Presenta este numero al retirar:</strong> ${order && order.id_pedido ? order.id_pedido : "-"}</div>
-      <div><strong>Direccion showroom:</strong> ${showroom.address}</div>
+      <div><strong>Dirección:</strong> ${showroom.address}</div>
       <div><strong>Localidad:</strong> ${showroom.locality}</div>
       <div><strong>Horario:</strong> ${showroom.hours}</div>
-      <div><strong>Telefono:</strong> ${showroom.phone}</div>
+      <div><strong>Teléfono:</strong> ${showroom.phone}</div>
       ${whatsappLine}
       <div><strong>Email:</strong> ${showroom.email}</div>
     `;
@@ -560,7 +560,7 @@
 
     if(order.estado_pago !== "pago_aprobado"){
       setStatus("Pago no aprobado", "Tu pago no se acredito. Podes intentar nuevamente.");
-      setAlert("error", "El pago no quedo aprobado, por eso no habilitamos datos de envio/retiro.");
+      setAlert("error", "Podrás completar tus datos cuando se acredite el pago.");
       if(shippingWrap) shippingWrap.style.display = "none";
       if(pickupWrap) pickupWrap.style.display = "none";
       return;
@@ -569,8 +569,8 @@
     const deliveryMethod = String(order.deliveryMethod || order.metodo_entrega || "").toLowerCase();
 
     if(deliveryMethod === "retail_pickup"){
-      setStatus("Pago aprobado para retiro", "Confirma nombre, telefono y email de quien retira en local.");
-      setAlert("success", "Tu pedido quedo confirmado para retiro en local.");
+      setStatus("Pago aprobado", "Confirmá el nombre, teléfono y correo de quien retira en el local.");
+      setAlert("success", "Tu pedido quedó confirmado para retiro personal.");
 
       if(shippingWrap) shippingWrap.style.display = "none";
       if(pickupWrap) pickupWrap.style.display = "block";
@@ -580,6 +580,11 @@
       return;
     }
 
+    // Mantener la entrega acordada en los pedidos anteriores con envío.
+    if(deliveryMethod !== "correo_argentino" && deliveryMethod !== "home_delivery"){
+      setStatus("Pago aprobado", "Consultanos con tu número de pedido para verificar la entrega.");
+      return;
+    }
     const deliveryType = resolveDeliveryType(order);
     const shippingForm = qs("#shippingForm");
 

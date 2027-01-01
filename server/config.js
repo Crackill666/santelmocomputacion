@@ -92,8 +92,8 @@ module.exports = {
   SMTP_USER: process.env.SMTP_USER || "",
   SMTP_PASS: process.env.SMTP_PASS || "",
 
-  PICKUP_SHOWROOM_ADDRESS: process.env.PICKUP_SHOWROOM_ADDRESS || "San Martin 50 Piso 8 Oficina 166",
-  PICKUP_SHOWROOM_LOCALITY: process.env.PICKUP_SHOWROOM_LOCALITY || "Ciudad Autonoma de Buenos Aires",
-  PICKUP_SHOWROOM_HOURS: process.env.PICKUP_SHOWROOM_HOURS || "Lunes a Viernes de 10:00 a 18:00",
+  PICKUP_SHOWROOM_ADDRESS: process.env.PICKUP_SHOWROOM_ADDRESS || "San Martín 50, piso 8, oficina 166",
+  PICKUP_SHOWROOM_LOCALITY: process.env.PICKUP_SHOWROOM_LOCALITY || "Ciudad Autónoma de Buenos Aires",
+  PICKUP_SHOWROOM_HOURS: process.env.PICKUP_SHOWROOM_HOURS || "Lunes a viernes de 10 a 17 h, sin cita previa",
   STORE_NAME: process.env.STORE_NAME || "SantelmoComputacion",
 };

@@ -1,31 +1,39 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
+const os = require("node:os");
 const path = require("node:path");
 
 process.env.NODE_ENV = "test";
+process.env.APP_BASE_URL = "http://127.0.0.1";
 process.env.MERCADO_PAGO_MODE = "mock";
+process.env.MERCADO_PAGO_ACCESS_TOKEN = "";
 process.env.MERCADO_PAGO_TEST_TOKEN_FORCE_MOCK = "true";
 process.env.MERCADO_PAGO_FALLBACK_TO_MOCK = "true";
 process.env.SHIPPING_PROVIDER = "mock";
+process.env.CORREO_ARG_ENABLED = "false";
+process.env.CORREO_ARG_API_KEY = "";
+process.env.CORREO_ARGENTINO_API_TOKEN = "";
 process.env.SHIPPING_FALLBACK_TO_MOCK = "true";
 process.env.SHIPPING_AUTO_CREATE_ON_CUSTOMER_FORM = "false";
 process.env.EMAIL_ENABLED = "false";
+process.env.RESEND_API_KEY = "";
+process.env.SMTP_USER = "";
+process.env.SMTP_PASS = "";
 process.env.FLOW_DIAGNOSTIC = "false";
 process.env.ADMIN_TOKEN_REQUIRED = "true";
 process.env.ADMIN_TOKEN = "stc-smoke-test-token";
 
 const config = require("../server/config");
-const { createApp } = require("../server/app");
+const { createOrder } = require("../server/models/orderModel");
 
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
 let server;
 let baseUrl = "";
-let ordersFileExists = false;
-let originalOrdersContent = "";
-let labelsBefore = new Set();
+let tempDir;
+let store;
 
 async function jsonRequest(route, options = {}){
   const method = options.method || "GET";
@@ -53,20 +61,27 @@ async function jsonRequest(route, options = {}){
 }
 
 test.before(async ()=>{
-  try{
-    originalOrdersContent = await fs.readFile(config.ORDERS_FILE, "utf8");
-    ordersFileExists = true;
-  }catch(err){
-    if(err && err.code !== "ENOENT"){
-      throw err;
-    }
-    ordersFileExists = false;
-    originalOrdersContent = "";
+  // El almacén captura la ruta al importarse. Aislar los datos antes de
+  // cargar la aplicación, sin leer ni restaurar los pedidos del negocio.
+  tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "stc-smoke-"));
+  config.ROOT_DIR = path.join(tempDir, "web");
+  config.ORDERS_FILE = path.join(tempDir, "orders.json");
+  config.LABELS_DIR = path.join(tempDir, "labels");
+  const catalogDir = path.join(config.ROOT_DIR, "assets", "data");
+  await fs.mkdir(catalogDir, { recursive: true });
+  await fs.writeFile(path.join(catalogDir, "products.json"), JSON.stringify({
+    products: [{ id: "smoke-pickup", name: "Producto Smoke Test", category: "Varios", price_usd: 10 }],
+  }));
+  assert.equal(config.MERCADO_PAGO_MODE, "mock");
+  assert.equal(config.SHIPPING_PROVIDER, "mock");
+  assert.ok(!require.cache[require.resolve("../server/data/ordersStore")]);
+  store = require("../server/data/ordersStore");
+  const email = require("../server/services/emailService");
+  for(const method of ["sendOrderEmail", "sendAdminEmail", "sendOrderConfirmationEmail"]){
+    test.mock.method(email, method, async ()=> ({ sent: false, reason: "mock" }));
   }
 
-  await fs.mkdir(config.LABELS_DIR, { recursive: true });
-  labelsBefore = new Set(await fs.readdir(config.LABELS_DIR));
-
+  const { createApp } = require("../server/app");
   const app = createApp();
   server = app.listen(0, "127.0.0.1");
   await new Promise((resolve, reject)=>{
@@ -83,35 +98,46 @@ test.after(async ()=>{
     await new Promise((resolve)=> server.close(resolve));
   }
 
-  if(ordersFileExists){
-    await fs.writeFile(config.ORDERS_FILE, originalOrdersContent, "utf8");
-  }else{
-    await fs.rm(config.ORDERS_FILE, { force: true });
+  test.mock.restoreAll();
+  if(tempDir && path.dirname(tempDir) === path.resolve(os.tmpdir()) && path.basename(tempDir).startsWith("stc-smoke-")){
+    await fs.rm(tempDir, { recursive: true, force: true });
   }
-
-  const labelsAfter = await fs.readdir(config.LABELS_DIR).catch(()=> []);
-  const newLabels = labelsAfter.filter((fileName)=> !labelsBefore.has(fileName));
-  await Promise.all(
-    newLabels.map((fileName)=> fs.rm(path.join(config.LABELS_DIR, fileName), { force: true }))
-  );
 });
 
-test("smoke flujo critico checkout -> shipping -> admin shipment + label", async ()=>{
-  const productId = `smoke-${Date.now()}`;
-  const createPreference = await jsonRequest("/api/checkout/create-preference", {
+function newPreference(delivery){
+  return jsonRequest("/api/checkout/create-preference", {
     method: "POST",
     headers: JSON_HEADERS,
     body: {
       source: "smoke_test",
-      product_id: productId,
+      product_id: "smoke-pickup",
       product_name: "Producto Smoke Test",
       category: "Varios",
       price_ars: 15000,
-      delivery_method: "correo_argentino",
-      delivery_type: "homeDelivery",
+      ...delivery,
     },
   });
+}
 
+test("rechaza envíos, métodos ausentes o contradictorios y cargos de envío sin crear pedidos", async ()=>{
+  const before = await store.listOrders();
+  for(const delivery of [
+    {}, { delivery_method: "correo_argentino", delivery_type: "homeDelivery" },
+    { deliveryMethod: "correo_argentino" },
+    { delivery_method: "retail_pickup", deliveryMethod: "correo_argentino" },
+    { delivery_method: "retail_pickup", delivery_type: "agency" },
+    { delivery_method: "retail_pickup", shipping_cost: 500 },
+    { deliveryMethod: "retail_pickup", shippingCost: 500 },
+  ]){
+    const { response, data } = await newPreference(delivery);
+    assert.equal(response.status, 400, JSON.stringify(delivery));
+    assert.match(data.error, /retiro personal/i);
+  }
+  assert.deepEqual(await store.listOrders(), before);
+});
+
+test("crea una compra con retiro sin cargo y admite confirmar los datos de quien retira", async ()=>{
+  const createPreference = await newPreference({ delivery_method: "retail_pickup", delivery_type: "homeDelivery" });
   assert.equal(createPreference.response.status, 200);
   assert.equal(createPreference.data.ok, true);
   assert.equal(typeof createPreference.data.checkout_url, "string");
@@ -122,20 +148,54 @@ test("smoke flujo critico checkout -> shipping -> admin shipment + label", async
   assert.ok(orderId);
   assert.ok(accessToken);
 
-  const confirm = await jsonRequest("/api/checkout/confirm", {
+  const order = await store.getOrderById(orderId);
+  assert.equal(order.deliveryMethod, "retail_pickup");
+  assert.equal(order.shippingCost, 0);
+  assert.equal(order.total, 15000);
+  const confirm = await confirmMockPayment(orderId, accessToken);
+  assert.equal(confirm.response.status, 200);
+  assert.equal(confirm.data.order.paymentStatus, "approved");
+  const pickup = await jsonRequest(`/api/orders/${encodeURIComponent(orderId)}/pickup-contact`, {
+    method: "POST",
+    body: {
+      access_token: accessToken, pickup_contact_name: "Cliente Prueba",
+      pickup_contact_phone: "1100000000", pickup_contact_email: "retiro@example.test",
+    },
+  });
+  assert.equal(pickup.response.status, 200);
+  assert.equal(pickup.data.order.deliveryMethod, "retail_pickup");
+  assert.equal(pickup.data.order.shippingCost, 0);
+  assert.equal(pickup.data.order.total, 15000);
+  assert.equal(pickup.data.shipment, null);
+});
+
+async function confirmMockPayment(orderId, accessToken){
+  return jsonRequest("/api/checkout/confirm", {
     method: "POST",
     headers: JSON_HEADERS,
     body: {
       order_id: orderId,
       access_token: accessToken,
-      payment_id: `SMOKE-PAY-${Date.now()}`,
+      payment_id: `SMOKE-PAY-${orderId}`,
       status: "approved",
     },
   });
+}
 
+test("conserva el flujo histórico de pedidos con envío, seguimiento y etiqueta", async ()=>{
+  const historical = await store.createOrder(createOrder({
+    item: { productId: "smoke-legacy", title: "Producto anterior", unitPrice: 15000, quantity: 1 },
+    source: "smoke_test", subtotal: 15000, shippingCost: 5000,
+    deliveryMethod: "correo_argentino", deliveryType: "homeDelivery",
+  }));
+  const orderId = historical.id;
+  const accessToken = historical.accessToken;
+  const confirm = await confirmMockPayment(orderId, accessToken);
   assert.equal(confirm.response.status, 200);
   assert.equal(confirm.data.ok, true);
   assert.equal(confirm.data.order.paymentStatus, "approved");
+  assert.equal(confirm.data.order.deliveryMethod, "correo_argentino");
+  assert.equal(confirm.data.order.shippingCost, 5000);
 
   const shipping = await jsonRequest(`/api/orders/${encodeURIComponent(orderId)}/shipping`, {
     method: "POST",

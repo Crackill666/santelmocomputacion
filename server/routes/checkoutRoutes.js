@@ -2,6 +2,7 @@ const express = require("express");
 const config = require("../config");
 const logger = require("../logger");
 const orderService = require("../services/orderService");
+const { DELIVERY_METHOD } = require("../models/orderModel");
 
 const router = express.Router();
 
@@ -21,6 +22,17 @@ router.post("/create-preference", async (req, res, next)=>{
 
     if(!body.product_id && !body.product_name){
       return res.status(400).json({ ok: false, error: "Falta producto para iniciar checkout." });
+    }
+
+    // El formulario anterior usa homeDelivery también para retiro. Solo el
+    // método explícito identifica el retiro y el servidor calcula su costo.
+    const methods = [body.delivery_method, body.deliveryMethod].filter(value => value !== undefined);
+    const types = [body.delivery_type, body.deliveryType];
+    const costs = [body.shipping_cost, body.shippingCost];
+    if(!methods.length || methods.some(value => value !== DELIVERY_METHOD.RETAIL_PICKUP)
+      || types.some(value => value !== undefined && value !== "homeDelivery")
+      || costs.some(value => value !== undefined && value !== 0 && value !== "0")){
+      return res.status(400).json({ ok: false, error: "Solo ofrecemos retiro personal sin cargo en el local." });
     }
 
     const result = await orderService.createCheckout(body);
