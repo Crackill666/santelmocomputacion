@@ -1,7 +1,13 @@
 /* El cartel de la isla del showroom, con el encuadre adaptado a la cabecera. */
-header:has(> .bar){background:linear-gradient(105deg,#161310 0%,#100f0e 42%,#090a0d 74%)}
-header .bar{height:clamp(70px,5.85vw,96px);gap:2.85%}
+/* La franja inferior de la imagen contiene solo la piedra del cartel. */
+header:has(> .bar){
+ background:#151310 url("showroom/rotulo.webp") left bottom / auto 340% repeat-x;
+ color:white
+}
+header > .bar.wrap{max-width:none;height:clamp(70px,5.85vw,96px);gap:2.85%;padding-inline:.35% clamp(16px,2.1vw,48px)}
 .bar .logo,.marca-carga{position:relative;isolation:isolate;min-width:0;width:34%}
+header > .bar .logo{max-width:550px}
+header > .bar nav{text-shadow:0 1px 4px #000}
 #loading .marca-carga{width:min(80vw,460px);aspect-ratio:5/1}
 .bar .logo img,#loading .marca-carga img{
  position:absolute;inset:0;width:100%;height:100%;
@@ -9,10 +15,11 @@ header .bar{height:clamp(70px,5.85vw,96px);gap:2.85%}
  mask-image:linear-gradient(90deg,transparent,black 3%,black 97.8%,transparent);
  filter:brightness(1.17) contrast(1.09)
 }
-@media(min-width:731px) and (max-width:930px){header .bar{gap:2%}}
+@media(min-width:731px) and (max-width:930px){header > .bar.wrap{gap:2%}}
 @media(max-width:730px){
- header .bar{height:auto;gap:3px 7px}
- .bar .logo{width:100%;height:clamp(50px,12vw,64px);max-width:346px}
+ header > .bar.wrap{height:auto;gap:3px 7px;padding-inline:0 12px}
+ header > .bar .logo{width:100%;height:clamp(50px,12vw,64px);max-width:346px}
+ header > .bar #form{margin-left:12px}
  .bar .logo img{
   object-position:50% 37%;
   mask-image:linear-gradient(90deg,transparent,black 3%,black 97.8%,transparent),linear-gradient(transparent,black 17%,black 82%,transparent);
